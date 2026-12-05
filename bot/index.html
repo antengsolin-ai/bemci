@@ -1,0 +1,1930 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14100c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+<title>OzzyXo Bot Mc</title>
+<style>
+:root{
+  --bg:#14100c; --bg2:#1a1510; --panel:#211b14; --raise:#2c241b; --line:#3b3228; --line2:#51453a;
+  --blue:#e0962a; --blue-hi:#ffc15a; --accent:#e0962a;
+  --text:#f3ebdf; --dim:#a99a88; --ok:#5fcf8f; --warn:#f2b14a; --bad:#ee5a60; --off:#5a4e41; --info:#6aa8e0;
+  --display:'Pixelify Sans','Segoe UI',system-ui,sans-serif;
+  --body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --bev:inset 0 2px 0 rgba(255,255,255,.13),inset 0 -3px 0 rgba(0,0,0,.4);
+  --frame:0 0 0 2px #0c0907,0 0 0 3px var(--line);
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 0,#2a1f13 0,transparent 60%),linear-gradient(#17120d,#100c09)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.09;background:url('https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/1.20.2/blocks/deepslate.png') 0 0/72px 72px;image-rendering:pixelated}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
+.dim{color:var(--dim)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* ---------- tombol bergaya UI Minecraft ---------- */
+.btn{height:38px;padding:0 14px;background:#3a3027;border:2px solid #0c0907;border-radius:3px;box-shadow:var(--bev);cursor:pointer;font-weight:600;white-space:nowrap;transition:transform .08s,filter .15s}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(0,0,0,.4)}
+.btn:disabled{opacity:.5;cursor:default;filter:none;transform:none}
+.btn.primary{background:#d68d22;color:#1c1105;border-color:#2b1a05;box-shadow:inset 0 2px 0 rgba(255,222,150,.55),inset 0 -3px 0 #8d560e}
+.btn.danger{background:#5c2328;color:#ffd9db;box-shadow:inset 0 2px 0 rgba(255,160,160,.18),inset 0 -3px 0 rgba(0,0,0,.45)}
+.btn.small{height:32px;padding:0 11px;font-size:14px}
+.btn.wide{width:100%}
+input[type=text],input[type=password],select{width:100%;height:40px;padding:0 12px;background:#0f0b08;border:2px solid #0c0907;border-radius:3px;box-shadow:inset 0 2px 0 rgba(0,0,0,.55),0 0 0 1px var(--line)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 18px) 17px,calc(100% - 13px) 17px;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+input::placeholder{color:#6f6253}
+input:focus-visible,select:focus-visible{outline:none;box-shadow:inset 0 2px 0 rgba(0,0,0,.55),0 0 0 2px var(--blue)}
+.err{color:var(--bad);font-size:14px}
+.err:empty{display:none}
+.hint{color:var(--dim);font-size:13px}
+.fields,.form{display:flex;flex-direction:column;gap:16px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.flab{font-weight:600;font-size:14px}
+.pwrow{display:flex;gap:8px}
+
+/* ---------- kerangka ---------- */
+.top{background:#100c09;border-bottom:3px solid #0a0705;box-shadow:0 2px 0 var(--line);position:sticky;top:0;z-index:30}
+.topin{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:11px;font:700 20px var(--display);letter-spacing:.04em}
+.me{display:flex;align-items:center;gap:10px}
+.mename{color:var(--dim);font-size:14px;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font:600 11px var(--display);padding:2px 8px;background:#2b1d08;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--blue);color:var(--blue-hi);border-radius:2px;letter-spacing:.05em}
+.tabs{background:#17120d;border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:13px 14px 10px;color:var(--dim);cursor:pointer;font:600 15px var(--display);letter-spacing:.03em}
+.tab:hover{color:var(--text)}
+.tab[aria-selected=true]{color:var(--blue-hi);border-bottom-color:var(--blue)}
+.main{padding-top:24px;padding-bottom:80px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.srv{font:700 24px var(--display);letter-spacing:.02em}
+.bar .dim{font-size:14px}
+
+/* ---------- panel & baris bot ---------- */
+.panel{background:var(--panel);border:2px solid #0c0907;border-radius:4px;box-shadow:var(--frame),0 14px 0 -8px rgba(0,0,0,.35);overflow:hidden}
+.headbtn{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 8px 12px 12px;background:none;border:0;text-align:left;cursor:pointer}
+.headbtn:hover .nm{color:var(--blue-hi)}
+.who{display:flex;flex-direction:column;min-width:0}
+.nm{font:700 17px var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.02em}
+.sub{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.dot{width:9px;height:9px;background:var(--off);display:inline-block;flex:none;box-shadow:inset -2px -2px 0 rgba(0,0,0,.35)}
+.dot.ok{background:var(--ok);animation:led 2.2s steps(2,end) infinite}
+.dot.warn{background:var(--warn)}
+@keyframes led{50%{opacity:.55}}
+.upt:not(:empty),.vit:not(:empty){padding-left:8px;border-left:1px solid var(--line2)}
+.av-wrap{position:relative;display:inline-block;flex:none;line-height:0;background:#0f0b08;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line2)}
+.av,.av-img{image-rendering:pixelated;width:100%;height:100%;display:block}
+.av-img[hidden],.av[hidden]{display:none}
+.empty{padding:34px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.empty p{max-width:46ch;color:var(--dim)}
+.detail{display:grid;gap:24px;padding:18px;border-top:2px solid #0c0907;background:#1a150f}
+@media (min-width:800px){.detail{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.sh{font:700 15px var(--display);color:var(--blue-hi);margin-bottom:8px;letter-spacing:.04em}
+.dcol>.sh:not(:first-child){margin-top:22px}
+.dcol>.btn{margin-top:10px}
+.swrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.swt{font-weight:600;font-size:14px}
+.sws{color:var(--dim);font-size:13px;max-width:34ch}
+.sw{flex:none;width:46px;height:26px;padding:2px;background:#0f0b08;border:2px solid #0c0907;border-radius:2px;box-shadow:inset 0 2px 0 rgba(0,0,0,.6),0 0 0 1px var(--line2);cursor:pointer}
+.sw .knob{display:block;width:18px;height:18px;background:#6f6253;box-shadow:var(--bev);transition:transform .12s,background .12s}
+.sw[aria-checked=true]{background:#22361f}
+.sw[aria-checked=true] .knob{transform:translateX(20px);background:var(--ok)}
+.cmds{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.cmd{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;min-height:36px;background:#0f0b08;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line)}
+.cmd code{font:13px var(--mono);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cmd.lock{border-style:dashed;color:var(--dim)}
+.cmd.lock svg{flex:none}
+.tag{font-size:12px;color:var(--dim)}
+.x{background:none;border:0;color:var(--dim);cursor:pointer;font-size:20px;line-height:1;padding:2px 8px}
+.x:hover{color:var(--bad)}
+.addrow{display:flex;gap:8px}
+.addrow input{flex:1;min-width:0}
+
+/* ---------- log ---------- */
+.log{height:300px;overflow:auto;background:#0c0907;border:2px solid #080605;box-shadow:0 0 0 1px var(--line);padding:10px 12px;margin-bottom:8px;font:12.5px/1.65 var(--mono)}
+.logtools{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px}
+.svrow .btn{min-height:38px}
+.log[hidden]{display:none!important}
+.logtabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 8px}
+.logtabs .logtab{min-width:92px}
+.logtabs .logtab[aria-pressed=true]{background:#d68d22;color:#1c1105;border-color:#2b1a05;box-shadow:inset 0 2px 0 rgba(255,222,150,.55),inset 0 -3px 0 #8d560e}
+.logtabs .logclear{margin-left:auto}
+.ln{white-space:pre-wrap;word-break:break-word}
+.ln .t{color:#6b5d4d;margin-right:8px}
+.k-sys{color:var(--dim)}
+.k-cmd{color:var(--blue-hi)}
+.k-err{color:var(--bad)}
+.k-ai{color:#8fc9a0}
+.chat-actions{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0 9px 54px}
+.chat-action{height:27px;padding:0 10px;border:2px solid #0c0907;border-radius:2px;background:#4a3b20;color:#ffe2ad;font:600 11px var(--body);cursor:pointer;box-shadow:var(--bev)}
+.chat-action:hover{filter:brightness(1.15)}
+.svtask-live{padding:12px 14px;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line2);background:#17120d;margin:8px 0 12px}
+.svtask-live strong{display:block;color:var(--blue-hi);font:600 11px var(--display);letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.svtask-live span{font-size:15px;font-weight:650}
+
+/* ---------- admin / pengaturan ---------- */
+.sect+.sect{margin-top:30px}
+.sect>h2,.box>h2{font:700 18px var(--display);margin-bottom:12px;letter-spacing:.03em}
+.urow{display:flex;align-items:center;gap:12px;padding:12px 14px;flex-wrap:wrap}
+.urow+.urow{border-top:2px solid #0c0907}
+.uinfo{flex:1;min-width:180px}
+.uname{font-weight:600;display:flex;gap:8px;align-items:center}
+.umeta{font-size:13px;color:var(--dim)}
+.uacts{display:flex;gap:8px;flex-wrap:wrap}
+.pwshow{font:13px var(--mono);color:var(--blue-hi);word-break:break-all}
+.box{max-width:400px}
+.secret{font:600 22px var(--mono);letter-spacing:.06em;padding:14px;margin-top:12px;background:#0f0b08;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line2);text-align:center;user-select:all}
+
+/* ---------- kontrol bot ---------- */
+.ctl{grid-column:1/-1;display:grid;gap:18px}
+@media (min-width:800px){.ctl{grid-template-columns:minmax(0,1fr) auto;align-items:start}}
+.ctl>div{min-width:0}
+.meters{display:grid;gap:9px}
+.meter{display:grid;grid-template-columns:54px 1fr 58px;align-items:center;gap:10px;font-size:14px}
+.meter b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.mbar{height:12px;background:#0b0806;border:2px solid #080605;box-shadow:0 0 0 1px var(--line);background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(0,0,0,.55) calc(10% - 2px) 10%)}
+.mbar i{display:block;height:100%;width:0;background:var(--blue-hi);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.25);transition:width .4s}
+.mbar.hp i{background:#e0484f}
+.mbar.fd i{background:#c9892f}
+.mbar.xp i{background:#7ed957}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.fact span{display:block;color:var(--dim);font-size:12.5px}
+.fact b{font-weight:600;font-size:14px}
+.pad{display:grid;grid-template-columns:repeat(3,78px);gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pad .btn{height:46px;padding:0;touch-action:none}
+.pad .btn.hold,.btn[aria-pressed=true]{background:#d68d22;color:#1c1105}
+.pad-forward{grid-area:1/2}
+.pad-left{grid-area:2/1}
+.pad-back{grid-area:2/2}
+.pad-right{grid-area:2/3}
+.pad-jump{grid-area:3/1/4/3}
+.pad-sneak{grid-area:3/3}
+.ctl .hint{margin-top:8px;max-width:36ch}
+.svbox{grid-column:1/-1;border-top:2px dashed var(--line);padding-top:18px}
+.svrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.svstate{flex:1;min-width:180px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:12.5px var(--mono);padding:3px 8px;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line);background:#0f0b08}
+.svbox .addrow{max-width:420px;margin-top:6px}
+.scanout{font-size:13px;color:var(--dim);margin-top:8px;min-height:1em}
+.control-area{min-height:124px;display:flex;align-items:center;gap:16px;padding:14px;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line);background:#17120d}
+.move-stick{width:116px;height:116px;position:relative;flex:none;border-radius:50%;touch-action:none;user-select:none;background:radial-gradient(circle,#3a2f23 0,#1d1710 70%);border:3px solid #0c0907;box-shadow:0 0 0 2px var(--line2),inset 0 0 18px rgba(0,0,0,.7)}
+.stick-ring{position:absolute;inset:13px;border:2px dashed #5d4e3c;border-radius:50%;pointer-events:none}
+.stick-knob{position:absolute;left:50%;top:50%;width:42px;height:42px;transform:translate(calc(-50% + var(--stick-x,0px)),calc(-50% + var(--stick-y,0px)));border-radius:50%;background:#e0962a;border:3px solid #2b1a05;box-shadow:inset 0 3px 0 rgba(255,225,160,.6),inset 0 -4px 0 #8d560e,0 4px 8px rgba(0,0,0,.6);pointer-events:none}
+.move-stick.active .stick-knob{filter:brightness(1.12)}
+.mobile-control-note{font-size:13px;color:var(--dim)}
+.keyboard-hint{display:flex;flex-direction:column;gap:7px}
+.keycap-row{display:flex;gap:6px;justify-content:center}
+kbd{min-width:32px;padding:5px 9px;text-align:center;border:2px solid #0c0907;border-bottom-width:4px;border-radius:3px;background:#3a3027;color:#f3ebdf;font:700 14px var(--mono)}
+.keyboard-hint p{font-size:12px;color:var(--dim)}
+.device-pad{margin-top:10px}
+.desktop-controls .device-pad .pad-forward,.desktop-controls .device-pad .pad-left,.desktop-controls .device-pad .pad-back,.desktop-controls .device-pad .pad-right{display:none}
+.mobile-controls .device-pad .pad-forward,.mobile-controls .device-pad .pad-left,.mobile-controls .device-pad .pad-back,.mobile-controls .device-pad .pad-right{display:none}
+.mobile-controls .device-pad{grid-template-columns:repeat(2,minmax(90px,1fr));max-width:250px}
+.mobile-controls .pad-jump,.mobile-controls .pad-sneak{grid-area:auto;height:42px}
+.control-hint{margin-top:8px}
+
+/* ---------- dialog, toast, login ---------- */
+dialog.modal{width:min(460px,calc(100vw - 24px));padding:0;background:var(--panel);color:var(--text);border:2px solid #0c0907;box-shadow:var(--frame);border-radius:4px}
+dialog.modal::backdrop{background:rgba(8,5,3,.8)}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 12px 16px;border-bottom:2px solid #0c0907}
+.mh h2{font:700 18px var(--display)}
+.mb{padding:16px;overflow:auto;max-height:calc(100vh - 170px)}
+.mf{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:2px solid #0c0907;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--raise);border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line2);padding:10px 16px;transition:opacity .18s,transform .18s;z-index:50;max-width:calc(100vw - 32px)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.bad{box-shadow:0 0 0 1px var(--bad);color:#ffd5d8}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 18px;gap:40px;flex-wrap:wrap}
+.formbox{width:100%;max-width:380px;background:var(--panel);border:2px solid #0c0907;box-shadow:var(--frame),0 16px 0 -8px rgba(0,0,0,.4);padding:26px 24px}
+.formbox .brand{margin-bottom:22px}
+.authh{font:700 25px/1.2 var(--display);margin-bottom:8px}
+.live{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:22px}
+.modes{display:flex;gap:4px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.formbox .hint{margin-top:14px}
+
+/* ---------- dashboard: pusat komando + kartu bot ---------- */
+.cc{position:relative;margin-bottom:22px;padding:18px;background:linear-gradient(180deg,#261d14,#1a140e);border:2px solid #0c0907;box-shadow:var(--frame),0 14px 0 -8px rgba(0,0,0,.4);overflow:hidden}
+.cc::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 2px,transparent 2px 26px),repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 26px)}
+.cc>*{position:relative}
+.cc-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.cc-title{min-width:0;max-width:100%}
+.cc-k{display:block;font:600 11px var(--display);letter-spacing:.22em;color:var(--dim);margin-bottom:7px}
+.portal{display:flex;align-items:center;gap:11px;max-width:100%;padding:8px 12px;background:#0f0b08;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line2),inset 0 2px 0 rgba(0,0,0,.6);cursor:pointer;text-align:left}
+.portal:hover{box-shadow:0 0 0 1px var(--blue),inset 0 2px 0 rgba(0,0,0,.6)}
+.portal .led{flex:none;width:9px;height:9px;background:var(--ok);animation:led 2.2s steps(2,end) infinite}
+.cc-host{font:700 20px var(--display);letter-spacing:.03em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-copy{flex:none;font:600 10px var(--display);letter-spacing:.16em;color:var(--blue-hi);border:1px solid var(--blue);padding:1px 6px}
+.cc-sub{margin-top:8px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.tile{position:relative;padding:10px 12px 11px;background:#15100b;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.tile::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--tc,var(--blue))}
+.tile b{display:block;font:700 26px/1.15 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile[data-k=time] b{font-size:clamp(16px,4.6vw,24px)}
+.tile .tl{font:600 10px var(--display);letter-spacing:.2em;color:var(--dim)}
+.tile[data-k=on]{--tc:var(--ok)}.tile[data-k=sv]{--tc:#e0962a}.tile[data-k=ai]{--tc:#6aa8e0}.tile[data-k=time]{--tc:#c77dff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px 18px}
+.cards>.empty{grid-column:1/-1;background:var(--panel);border:2px solid #0c0907;box-shadow:var(--frame)}
+.row{position:relative;overflow:hidden;min-width:0;background:linear-gradient(180deg,#271f16,#1c1610);border:2px solid #0c0907;box-shadow:var(--frame),0 12px 0 -7px rgba(0,0,0,.45);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .2s}
+.row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:hsl(var(--hue,30) 72% 52%);box-shadow:inset -2px 0 0 rgba(0,0,0,.3)}
+.row::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,214,140,.1),transparent 58%)}
+.row:hover::after{opacity:1}
+.row.open{grid-column:1/-1;transform:none}
+.row.open::after{display:none}
+.row[data-st=ok]{box-shadow:var(--frame),0 12px 0 -7px rgba(0,0,0,.45),0 0 0 3px rgba(95,207,143,.0)}
+.row:not(.on) .figure{filter:grayscale(1) brightness(.6) drop-shadow(0 6px 0 rgba(0,0,0,.4))}
+.figure{position:absolute;right:-4px;bottom:-10px;height:136px;width:auto;opacity:.95;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(0,0,0,.4));transition:transform .25s}
+.figure[hidden]{display:none}
+.row:hover .figure{transform:translateY(-5px) scale(1.04)}
+.row.open .figure,.row.open .cardbody{display:none}
+.rowhead{position:relative;z-index:1;display:flex;align-items:flex-start;gap:8px;padding:12px 12px 4px 18px}
+.rowhead .headbtn{padding:0}
+.row.open .rowhead{padding-bottom:12px;border-bottom:2px solid #0c0907}
+.cards .row:not(.open) .vit{display:none}
+.cardbody{position:relative;z-index:1;display:grid;gap:9px;align-content:start;min-height:100px;padding:6px 14px 14px 18px}
+.hud{display:grid;gap:3px;justify-items:start}
+.hrow{display:flex;gap:1px}
+.hi{position:relative;display:inline-block;width:15px;height:14px}
+.hi .e,.hi .f{position:absolute;inset:0}
+.hi svg{display:block;width:100%;height:100%}
+.hi.h-half .f{clip-path:inset(0 50% 0 0)}
+.hi.h-none .f{display:none}
+.xp{position:relative;width:180px;max-width:100%;height:9px;margin-top:3px;background:#0b0806;border:2px solid #080605;box-shadow:0 0 0 1px var(--line)}
+.xp i{display:block;height:100%;background:#7ed957;box-shadow:inset 0 2px 0 rgba(255,255,255,.3)}
+.xp b{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);padding:0 5px;font:700 11px var(--display);color:#c8ff9a;background:#0b0806;border:1px solid #080605}
+.hot{display:flex;gap:2px}
+.hs{position:relative;width:25px;height:25px;display:flex;align-items:center;justify-content:center;background:#3a3128;border:2px solid;border-color:#120e0a #5b4e40 #5b4e40 #120e0a}
+.hs .ico{width:80%;height:80%;object-fit:contain;image-rendering:pixelated}
+.hs .ico[hidden]{display:none}
+.hs b{font:700 11px var(--display);color:#d8c9a8}
+.hs em{position:absolute;right:0;bottom:-1px;font:700 9px var(--mono);font-style:normal;color:#fff;text-shadow:1px 1px 0 #000}
+.task{max-width:calc(100% - 92px);font:600 12px var(--mono);color:var(--blue-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row:not(.on) .task{color:var(--dim)}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.figure{height:118px}.cc-host{font-size:17px}}
+
+/* ---------- hero 3D ringan: kubus blok CSS (hanya transform, tanpa canvas) ---------- */
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:230px;text-align:center}
+.hero h2{font:700 26px/1.15 var(--display);letter-spacing:.03em}
+.hero p{color:var(--dim);font-size:14px;max-width:26ch}
+.cube-scene{position:relative;width:120px;height:150px;perspective:700px;display:flex;align-items:center;justify-content:center}
+.cube-tilt{transform-style:preserve-3d;transition:transform .25s ease-out;transform:rotateX(calc(var(--ry,0) * 1deg)) rotateY(calc(var(--rx,0) * 1deg))}
+.cube{position:relative;width:84px;height:84px;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(35deg);animation:spin 18s linear infinite;will-change:transform}
+.cube.mini{width:20px;height:20px}
+.cube i{position:absolute;inset:0;background-size:100% 100%;image-rendering:pixelated;border:1px solid rgba(0,0,0,.35)}
+.cube .ft{transform:translateZ(42px)}.cube .bk{transform:rotateY(180deg) translateZ(42px)}
+.cube .rt{transform:rotateY(90deg) translateZ(42px)}.cube .lf{transform:rotateY(-90deg) translateZ(42px)}
+.cube .tp{transform:rotateX(90deg) translateZ(42px)}.cube .bt{transform:rotateX(-90deg) translateZ(42px)}
+.cube.mini .ft{transform:translateZ(10px)}.cube.mini .bk{transform:rotateY(180deg) translateZ(10px)}
+.cube.mini .rt{transform:rotateY(90deg) translateZ(10px)}.cube.mini .lf{transform:rotateY(-90deg) translateZ(10px)}
+.cube.mini .tp{transform:rotateX(90deg) translateZ(10px)}.cube.mini .bt{transform:rotateX(-90deg) translateZ(10px)}
+.cube .side{background-color:#7a5232;background-image:linear-gradient(#69a63f 0 24%,transparent 24%),url('https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/1.20.2/blocks/dirt.png')}
+.cube .tp{background-color:#6aa843;background-image:url('https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/1.20.2/blocks/grass_block_top.png');background-blend-mode:multiply}
+.cube .bt{background-color:#6b4a2d;background-image:url('https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/1.20.2/blocks/dirt.png')}
+.cube .rt,.cube .lf{filter:brightness(.78)}
+.cube .bk{filter:brightness(.86)}
+@keyframes spin{to{transform:rotateX(-24deg) rotateY(395deg)}}
+.cube-shadow{position:absolute;bottom:6px;left:50%;width:90px;height:16px;margin-left:-45px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
+.floaties{position:absolute;inset:0;pointer-events:none}
+.floaties .fl{position:absolute;width:30px;height:30px;image-rendering:pixelated;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.floaties .fl:nth-child(1){left:-26px;top:20px}
+.floaties .fl:nth-child(2){right:-22px;top:46px;animation-delay:-1.6s}
+.floaties .fl:nth-child(3){left:-4px;bottom:18px;animation-delay:-3.1s}
+.floaties .fl[hidden]{display:none}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+.brand .cube-scene{width:26px;height:26px;perspective:200px}
+.paused .cube,.paused .fl{animation-play-state:paused}
+
+/* animasi muncul saat scroll (ringan: hanya opacity + transform) */
+.reveal{opacity:0;translate:0 14px;transition:opacity .45s ease,translate .45s ease;transition-delay:calc(var(--i,0)*55ms)}
+.reveal.in{opacity:1;translate:0 0}
+.row.reveal{transition:opacity .45s ease,translate .45s ease,transform .18s ease-out,box-shadow .2s;transition-delay:calc(var(--i,0)*55ms),calc(var(--i,0)*55ms),0s,0s}
+
+/* ---------- inventory bergaya Minecraft ---------- */
+.toolrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.toolmodal{position:fixed;inset:0;z-index:80;background:rgba(8,5,3,.82);display:none;align-items:center;justify-content:center;padding:12px}
+.toolmodal.open{display:flex}
+.toolpanel{width:min(760px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:2px solid #0c0907;box-shadow:var(--frame),0 20px 60px rgba(0,0,0,.7);border-radius:4px}
+.toolhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#17120d;border-bottom:2px solid #0c0907}
+.toolhead h2{font:700 18px var(--display)}
+.toolbody{padding:14px}
+.invsection{margin-bottom:16px}
+.invlabel{font:700 14px var(--display);color:var(--blue-hi);margin:0 0 8px;letter-spacing:.04em}
+.invgrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.invslot{aspect-ratio:1/1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px;background:#3a3128;border:2px solid;border-color:#120e0a #5b4e40 #5b4e40 #120e0a;border-radius:0;color:#f3ebdf;cursor:pointer;overflow:hidden;font-size:10px;touch-action:manipulation}
+.invslot:hover:not(:disabled){background:#4a3f33}
+.invslot:disabled{cursor:default;opacity:.5}
+.invslot:not(:disabled):active{background:#574a3b}
+.invslot.selected{outline:2px solid var(--blue-hi);outline-offset:-1px;background:#4f4130}
+.invslot[draggable="true"]{cursor:grab}.invslot.dragging{opacity:.35}.invslot.dropover{outline:2px solid var(--blue-hi);outline-offset:-1px}
+.invslot .slotnum{position:absolute;left:3px;top:1px;color:#7d6f5f;font-size:8px}
+.invslot .ico{width:72%;height:72%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45));pointer-events:none}
+.invslot .ico[hidden]{display:none}
+.invslot .itememoji{display:none;font-size:clamp(15px,3.5vw,24px);line-height:1.1}
+.invslot.noicon .itememoji{display:block}
+.invslot .itemname{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;color:#cdbfae}
+.invslot.noicon .itemname{display:block}
+.invslot .count{position:absolute;right:3px;bottom:1px;font:700 12px var(--mono);color:#fff;text-shadow:1px 1px 0 #2a2a2a,-1px 1px 0 #2a2a2a}
+.invslot .dbar{position:absolute;left:12%;right:12%;bottom:4px;height:3px;background:#000}
+.invslot .dbar i{display:block;height:100%}
+.invsep{height:2px;background:#0c0907;box-shadow:0 1px 0 var(--line);margin:14px 0}
+.invstatus{font-size:12px;color:var(--dim);margin-top:9px;min-height:16px}
+.invactions{display:flex;gap:7px;flex-wrap:wrap;padding:10px;margin:10px 0;background:#17120d;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line)}
+.invactions button{flex:1 1 115px;min-height:36px}
+.invactions button:disabled{opacity:.4;cursor:not-allowed}
+.iteminfo{margin:10px 0 4px;padding:12px 14px;background:#100a1c;border:2px solid #2a1a52;box-shadow:0 0 0 1px #0c0618;color:#fff;font:13px/1.5 var(--mono);min-height:64px;overflow-wrap:anywhere}
+.iteminfo .infotitle{font-size:15px;font-weight:700;margin-bottom:4px}
+.iteminfo .muted{color:#a89cc0}
+.itemadvanced{margin-top:8px;color:#a89cc0;font-size:11px}
+.itemadvanced summary{cursor:pointer;color:#c3b8dc}
+.mapwrap{background:#0f0b08;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line2);padding:8px;overflow:hidden}
+#zmap{display:block;width:100%;max-height:65vh;image-rendering:pixelated;touch-action:pan-y;cursor:crosshair;background:#0f0b08}
+.maptools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.mapcoords{font:12px var(--mono);color:var(--blue-hi);margin-top:8px}
+.map-go{background:#2a7a45!important;color:#fff!important}.map-go:disabled{opacity:.45;cursor:not-allowed}
+#z3dcanvas{width:100%;height:min(54vh,430px);display:block;background:linear-gradient(#2a2118,#0f0b08);border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line2);touch-action:none}
+.stickrow{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;padding:12px 0}
+.stickbox{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--dim)}
+.analog{width:116px;height:116px;border-radius:50%;background:#1d1710;border:3px solid #0c0907;position:relative;touch-action:none;box-shadow:0 0 0 2px var(--line2),inset 0 0 0 7px #2a2118}
+.analog:after{content:'';position:absolute;width:42px;height:42px;border-radius:50%;background:#8d7a63;border:3px solid #2b2013;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:inset 0 3px 0 rgba(255,255,255,.25),0 3px 9px rgba(0,0,0,.6)}
+.analog.active:after{background:var(--blue)}
+@media(max-width:420px){.invgrid{gap:3px}.toolbody{padding:9px}}
+
+/* ---------- tooltip item gaya Java (muncul langsung saat hover / sentuh) ---------- */
+.mctip{position:fixed;z-index:100000;pointer-events:none;display:none;min-width:150px;max-width:min(86vw,340px);padding:7px 10px 8px;background:rgba(16,0,16,.97);border:2px solid #2b0a5f;box-shadow:0 0 0 1px #100010,0 8px 22px rgba(0,0,0,.6),inset 0 0 0 1px rgba(80,20,160,.25);font:12.5px/1.45 var(--mono);color:#fff}
+.mctip .t,.iteminfo .t{font-weight:700;font-size:13.5px}
+.mctip .e,.iteminfo .e{color:#a8a8a8}
+.mctip .ec,.iteminfo .ec{color:#c8a8ff}
+.mctip .l,.iteminfo .l{color:#c77dff;font-style:italic}
+.mctip .d,.iteminfo .d{color:#a8a8a8}
+.mctip .at,.iteminfo .at{color:#7a7ae8}
+.mctip .gp,.iteminfo .gp{color:#aaa;margin-top:5px}
+.mctip .pl,.iteminfo .pl{color:#55ff55}
+.mctip .n,.iteminfo .n{color:#8a8a8a}
+.mctip .u,.iteminfo .u{color:#55aaff}
+.mctip .id,.iteminfo .id{color:#5f5f5f;font-size:11px;margin-top:4px}
+.mctip .dur,.iteminfo .dur{height:5px;background:#000;margin:4px 0 2px;border:1px solid #0a0a0a}
+.mctip .dur i,.iteminfo .dur i{display:block;height:100%}
+
+/* ---------- AI ---------- */
+.ai-box{border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line);padding:14px;background:#17120d;display:grid;gap:10px;margin:12px 0}
+.ai-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.ai-head strong{font:700 15px var(--display);letter-spacing:.04em}
+.checkline{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text);cursor:pointer}
+.checkline input{width:18px;height:18px;accent-color:var(--accent)}
+.ai-box select,.ai-box input[type=password]{width:100%;min-width:0}
+.ai-out{font-size:13px;color:var(--text);background:#0f0b08;border:2px solid #0c0907;box-shadow:0 0 0 1px var(--line);padding:9px 11px;display:grid;gap:5px;overflow-wrap:anywhere}
+.ai-out:empty{display:none}
+.ai-model{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0;border-bottom:1px dashed var(--line);font:12.5px var(--mono)}
+.ai-model:last-child{border-bottom:0}
+.ai-model .id{flex:1;min-width:150px;overflow:hidden;text-overflow:ellipsis}
+.ai-model .ok,.ai-out .ok{color:var(--ok)}.ai-model .no,.ai-out .no{color:var(--bad)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}/*reveal*/.reveal{opacity:1;translate:none}}
+@media(max-width:760px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .main{padding-top:15px}
+  .detail{padding:13px;gap:18px}
+  .control-area{min-height:130px}
+  .toolpanel{max-height:94vh}
+  .auth{gap:14px;align-content:center}
+  .hero{width:100%;gap:6px}
+  .hero p{display:none}
+  .hero h2{font-size:20px}
+  .hero .cube-scene{height:118px;transform:scale(.85)}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:20px">Panel ini butuh JavaScript.</p></noscript>
+<script>
+(() => {
+'use strict';
+const $app = document.getElementById('app');
+let me = null;
+let stats = { host: '', running: 0, defaultCommands: [], canRegister: true, firstUser: false };
+let bots = [];
+let tab = 'bots';
+let openId = null;
+let pollT = null, logT = null;
+const logState = { id: null, after: 0, el: null, aiEl: null };
+/* ---------- util ---------- */
+async function api(method, url, body) {
+  const r = await fetch(url, {
+    method,
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'zexbot' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    credentials: 'same-origin',
+  });
+  let data = {};
+  try { data = await r.json(); } catch {}
+  if (!r.ok) {
+    const e = new Error(data.error || 'Terjadi kesalahan');
+    e.status = r.status;
+    throw e;
+  }
+  return data;
+}
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k in el) el[k] = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+let toastT;
+function toast(msg, bad) {
+  let t = document.getElementById('toast');
+  if (!t) { t = h('div', { id: 'toast', role: 'status' }); document.body.append(t); }
+  t.textContent = msg;
+  t.className = 'show' + (bad ? ' bad' : '');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { t.className = ''; }, 2600);
+}
+function modal(title, body, actions) {
+  const dlg = h('dialog', { class: 'modal' },
+    h('div', { class: 'mh' }, h('h2', { text: title }),
+      h('button', { class: 'x', type: 'button', 'aria-label': 'Tutup', onclick: () => dlg.close() }, '×')),
+    h('div', { class: 'mb' }, body));
+  if (actions) dlg.append(h('div', { class: 'mf' }, actions(dlg)));
+  dlg.addEventListener('close', () => dlg.remove());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  document.body.append(dlg);
+  dlg.showModal();
+  return dlg;
+}
+
+function confirmBox(title, text, okLabel) {
+  return new Promise(resolve => {
+    let ok = false;
+    const dlg = modal(title, h('p', { text }), d => [
+      h('button', { class: 'btn', type: 'button', onclick: () => d.close(), text: 'Batal' }),
+      h('button', { class: 'btn danger', type: 'button', onclick: () => { ok = true; d.close(); }, text: okLabel }),
+    ]);
+    dlg.addEventListener('close', () => resolve(ok));
+  });
+}
+function field(label, input, hint) {
+  return h('label', { class: 'fld' }, h('span', { class: 'flab', text: label }), input,
+    hint ? h('span', { class: 'hint', text: hint }) : null);
+}
+/* ---------- identitas visual: avatar piksel per akun ---------- */
+function hash(str) {
+  let x = 2166136261;
+  for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619); }
+  return x >>> 0;
+}
+function rng(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9) >>> 0;
+    return s / 4294967296;
+  };
+}
+function avatar(name, px) {
+  const wrap = document.createElement('span');
+  wrap.className = 'av-wrap';
+  wrap.style.width = wrap.style.height = px + 'px';
+  const c = document.createElement('canvas');
+  c.width = c.height = 8;
+  c.className = 'av';
+  c.setAttribute('aria-hidden', 'true');
+  const g = c.getContext('2d');
+  const r = rng(hash(name.toLowerCase()));
+  const hue = 28 + Math.floor(r() * 24);
+  for (let y = 0; y < 8; y++) {
+    for (let x = 0; x < 4; x++) {
+      const v = r();
+      if (v < 0.42) continue;
+      g.fillStyle = `hsl(${hue} 70% ${28 + Math.floor(v * 42)}%)`;
+      g.fillRect(x, y, 1, 1);
+      g.fillRect(7 - x, y, 1, 1);
+    }
+  }
+  wrap.append(c);
+  // Kepala skin Minecraft asli (nama premium). Kalau gagal dimuat, avatar piksel di atas tetap dipakai.
+  const img = new Image();
+  img.className = 'av-img'; img.alt = ''; img.hidden = true; img.decoding = 'async';
+  img.onload = () => { img.hidden = false; c.hidden = true; };
+  img.src = `https://mc-heads.net/avatar/${encodeURIComponent(name)}/${px * 2}`;
+  wrap.append(img);
+  return wrap;
+}
+function mark(size) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(ns, 'svg');
+  s.setAttribute('viewBox', '0 0 3 3');
+  s.setAttribute('width', size);
+  s.setAttribute('height', size);
+  s.setAttribute('aria-hidden', 'true');
+  [[0, 0], [1, 0], [2, 0], [1, 1], [0, 2], [1, 2], [2, 2]].forEach(([x, y]) => {
+    const r = document.createElementNS(ns, 'rect');
+    r.setAttribute('x', x + 0.06); r.setAttribute('y', y + 0.06);
+    r.setAttribute('width', 0.88); r.setAttribute('height', 0.88);
+    r.setAttribute('fill', y === 1 ? '#6ea8ff' : '#2a6df0');
+    s.append(r);
+  });
+  return s;
+}
+const brand = () => h('div', { class: 'brand' }, cubeEl(true), 'Zexzo Bot');
+function lockIcon() {
+  const s = document.createElement('span');
+  s.innerHTML = '<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><rect x="2" y="6" width="9" height="6" fill="#8196c4"/><path d="M4 6V4.5a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="#8196c4" stroke-width="1.4"/></svg>';
+  s.style.display = 'flex';
+  return s;
+}
+/* ---------- halaman masuk ---------- */
+function showAuth(mode) {
+  window.__rv = Date.now() + 1500;
+  stopPolling();
+  mode = mode === 'register' ? 'register' : 'login';
+  const isReg = mode === 'register';
+  const err = h('div', { class: 'err', role: 'alert' });
+  const user = h('input', { type: 'text', autocomplete: 'username', autocapitalize: 'off', spellcheck: false, maxLength: 20 });
+  const pass = h('input', { type: 'password', autocomplete: isReg ? 'new-password' : 'current-password' });
+  const submit = h('button', { class: 'btn primary wide', type: 'submit', text: isReg ? 'Buat akun' : 'Masuk' });
+  const form = h('form', {
+    class: 'form',
+    onsubmit: async e => {
+      e.preventDefault();
+      err.textContent = '';
+      submit.disabled = true;
+      try {
+        const d = await api('POST', isReg ? '/api/register' : '/api/login', { username: user.value.trim(), password: pass.value });
+        me = d.user;
+        showApp();
+      } catch (ex) { err.textContent = ex.message; }
+      finally { submit.disabled = false; }
+    },
+  }, field('Username', user), field('Password', pass), err, submit);
+  const modeBtn = (key, label) => h('button', {
+    class: 'tab', type: 'button', role: 'tab', 'aria-selected': String(mode === key),
+    onclick: () => showAuth(key), text: label,
+  });
+  const box = h('div', { class: 'formbox' },
+    brand(),
+    h('h1', { class: 'authh', text: `Bot online di ${stats.host || 'servermu'}` }),
+    h('div', { class: 'live' }, h('span', { class: 'dot ok' }), `${stats.running || 0} bot sedang online`),
+    stats.canRegister ? h('div', { class: 'modes', role: 'tablist' }, modeBtn('login', 'Masuk'), modeBtn('register', 'Daftar')) : null,
+    form,
+    isReg
+      ? h('p', { class: 'hint', text: stats.firstUser ? 'Akun pertama otomatis jadi admin.' : 'Ini password panel, bukan password Minecraft.' })
+      : h('p', { class: 'hint', text: 'Lupa password? Minta admin untuk mereset dari panel.' }));
+  $app.replaceChildren(h('main', { class: 'auth' }, heroEl(), box));
+  user.focus();
+}
+/* ---------- kerangka aplikasi ---------- */
+function showApp() {
+  window.__rv = Date.now() + 1500;
+  const tabs = [['bots', 'Akun bot']];
+  if (me.role === 'admin') tabs.push(['admin', 'Admin']);
+  tabs.push(['settings', 'Pengaturan']);
+  if (!tabs.some(t => t[0] === tab)) tab = 'bots';
+  const nav = h('nav', { class: 'tabs' }, h('div', { class: 'wrap', role: 'tablist' },
+    tabs.map(([key, label]) => h('button', {
+      class: 'tab', type: 'button', role: 'tab', 'data-tab': key, 'aria-selected': String(tab === key),
+      onclick: () => { tab = key; nav.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === key))); renderTab(); },
+      text: label,
+    }))));
+  $app.replaceChildren(
+    h('header', { class: 'top' }, h('div', { class: 'wrap topin' }, brand(),
+      h('div', { class: 'me' },
+        h('span', { class: 'mename', text: me.name }),
+        me.role === 'admin' ? h('span', { class: 'badge', text: 'admin' }) : null,
+        h('button', { class: 'btn small', type: 'button', onclick: logout, text: 'Keluar' })))),
+    nav,
+    h('main', { class: 'wrap main', id: 'content' }));
+  renderTab();
+  startPolling();
+}
+async function logout() {
+  try { await api('POST', '/api/logout'); } catch {}
+  me = null; bots = []; openId = null; tab = 'bots';
+  try { stats = await api('GET', '/api/stats'); } catch {}
+  showAuth('login');
+}
+let renderToken = 0;
+function renderTab() {
+  window.__rv = Date.now() + 1500;
+  closeLog();
+  openId = null;
+  const c = document.getElementById('content');
+  const my = ++renderToken;
+  if (tab === 'bots') return renderBotsTab(c, my);
+  if (tab === 'admin') return renderAdminTab(c, my);
+  return renderSettings(c);
+}
+/* ---------- tab akun bot ---------- */
+function statusInfo(b) {
+  switch (b.status) {
+    case 'online': return { txt: 'Online', cls: 'ok' };
+    case 'connecting': return { txt: 'Menyambung', cls: 'warn' };
+    case 'reconnecting': return { txt: 'Menyambung ulang', cls: 'warn' };
+    default: return { txt: 'Berhenti', cls: 'off' };
+  }
+}
+const fmt1 = v => (Number.isInteger(v) ? String(v) : v.toFixed(1));
+const isNum = v => typeof v === 'number';
+function playText(sec) {
+  const m = Math.floor((sec || 0) / 60);
+  if (m < 1) return 'kurang dari 1 menit';
+  if (m < 60) return `${m} menit`;
+  const hr = Math.floor(m / 60);
+  return hr < 24 ? `${hr} jam ${m % 60} menit` : `${Math.floor(hr / 24)} hari ${hr % 24} jam`;
+}
+function upText(b) {
+  if (b.status !== 'online' || b.up == null) return '';
+  const m = Math.floor(b.up / 60);
+  if (m < 1) return 'baru masuk';
+  return m < 60 ? `${m} menit` : `${Math.floor(m / 60)} jam ${m % 60} menit`;
+}
+async function renderBotsTab(c, my) {
+  c.replaceChildren(h('p', { class: 'dim', text: 'Memuat...' }));
+  try { bots = (await api('GET', '/api/bots')).bots; }
+  catch (e) {
+    if (e.status === 401) return showAuth('login');
+    c.replaceChildren(h('p', { class: 'err', text: e.message }));
+    return;
+  }
+  if (my !== renderToken) return;
+  drawBots(c);
+}
+/* ===== Dashboard: command center, kartu bot dengan HUD Minecraft (hati, lapar, XP, tas) ===== */
+const PIX = {
+  heart: ['..XX.XX..', '.XXXXXXX.', '.XXXXXXX.', '.XXXXXXX.', '..XXXXX..', '...XXX...', '....X....'],
+  food: ['....XXX..', '...XXXXX.', '...XXXXX.', '...XXXX..', '..XX.....', '.XX......', 'XX.......'],
+};
+const PIX_COL = { heart: ['#e0383f', '#3a2a24'], food: ['#d9822b', '#3a2a24'] };
+const pixCache = {};
+function pixSvg(kind, full) {
+  const key = kind + (full ? 'F' : 'E');
+  if (pixCache[key]) return pixCache[key];
+  const rows = PIX[kind], W = rows[0].length, H = rows.length, on = new Set();
+  rows.forEach((r, y) => [...r].forEach((c, x) => { if (c === 'X') on.add(x + ',' + y); }));
+  let out = '';
+  for (const k of on) {            // garis tepi 1 piksel
+    const [x, y] = k.split(',').map(Number);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      if (!on.has((x + dx) + ',' + (y + dy))) out += `<rect x="${x + dx + 1}" y="${y + dy + 1}" width="1" height="1" fill="#120d09"/>`;
+    }
+  }
+  for (const k of on) {
+    const [x, y] = k.split(',').map(Number);
+    let col = full ? PIX_COL[kind][0] : PIX_COL[kind][1];
+    if (kind === 'food' && y >= 4) col = full ? '#f1e6d0' : '#4a4036';
+    if (kind === 'heart' && full && y === 1 && (x === 2 || x === 3)) col = '#ff8f94';   // kilau
+    out += `<rect x="${x + 1}" y="${y + 1}" width="1" height="1" fill="${col}"/>`;
+  }
+  return (pixCache[key] = `<svg viewBox="0 0 ${W + 2} ${H + 2}" shape-rendering="crispEdges" aria-hidden="true">${out}</svg>`);
+}
+function hudRow(kind, value) {
+  const row = h('div', { class: 'hrow ' + kind });
+  for (let i = 0; i < 10; i++) {
+    const v = value - i * 2, st = v >= 2 ? 'full' : v === 1 ? 'half' : 'none';
+    const ic = h('span', { class: 'hi h-' + st });
+    ic.innerHTML = `<span class="e">${pixSvg(kind, false)}</span><span class="f">${pixSvg(kind, true)}</span>`;
+    row.append(ic);
+  }
+  return row;
+}
+function hudEl(b) {
+  const hp = Math.max(0, Math.min(20, Math.round(b.hp || 0))), fd = Math.max(0, Math.min(20, Math.round(isNum(b.food) ? b.food : 20)));
+  const wrap = h('div', { class: 'hud' }, hudRow('heart', hp), hudRow('food', fd));
+  if (isNum(b.lvl)) wrap.append(h('div', { class: 'xp', title: `Level ${b.lvl}` }, h('i', { style: `width:${Math.round(Math.max(0, Math.min(1, b.xp || 0)) * 100)}%` }), h('b', { text: String(b.lvl) })));
+  return wrap;
+}
+function hotEl(b) {
+  const inv = (b.sv && b.sv.inv) || [];
+  const wrap = h('div', { class: 'hot', title: 'Isi tas (terbanyak)' });
+  for (let i = 0; i < 9; i++) {
+    const it = inv[i];
+    const slot = h('span', { class: 'hs' + (it ? '' : ' none') });
+    if (it) {
+      const ico = itemIcon(it[0]);
+      ico.addEventListener('icon-fail', () => slot.prepend(h('b', { text: String(it[0]).charAt(0).toUpperCase() })));
+      slot.append(ico, h('em', { text: it[1] > 1 ? String(it[1]) : '' }));
+    }
+    wrap.append(slot);
+  }
+  return wrap;
+}
+
+function tile(key, label) {
+  return h('div', { class: 'tile', 'data-k': key }, h('b', { text: '0' }), h('span', { class: 'tl', text: label }));
+}
+function ccEl() {
+  const portal = h('button', { class: 'portal', type: 'button', title: 'Salin alamat server', onclick: async () => {
+    try { await navigator.clipboard.writeText(stats.host); toast('Alamat server disalin'); } catch { toast(stats.host); }
+  } }, h('span', { class: 'led' }), h('span', { class: 'cc-host', text: stats.host }), h('span', { class: 'cc-copy', text: 'SALIN' }));
+  return h('section', { class: 'cc' },
+    h('div', { class: 'cc-top' },
+      h('div', { class: 'cc-title' }, h('span', { class: 'cc-k', text: 'PUSAT KOMANDO' }), portal, h('div', { class: 'cc-sub dim', id: 'count' })),
+      h('button', { class: 'btn primary', type: 'button', onclick: openAdd, text: '＋ Tambah akun' })),
+    h('div', { class: 'tiles' }, tile('on', 'ONLINE'), tile('sv', 'SURVIVAL'), tile('ai', 'AI AKTIF'), tile('time', 'TOTAL MAIN')));
+}
+function updateTiles() {
+  const set = (k, v) => { const el = document.querySelector(`.tile[data-k="${k}"] b`); if (el) el.textContent = v; };
+  set('on', `${bots.filter(b => b.status === 'online').length}/${bots.length}`);
+  set('sv', String(bots.filter(b => b.sv && b.sv.on).length));
+  set('ai', String(bots.filter(b => b.aiEnabled).length));
+  set('time', playText(bots.reduce((n, b) => n + (isNum(b.play) ? b.play : 0), 0)));
+}
+
+function drawBots(c) {
+  c = c || document.getElementById('content');
+  if (!c || tab !== 'bots') return;
+  const list = h('div', { class: 'cards', id: 'list' });
+  c.replaceChildren(ccEl(), list);
+  if (!bots.length) {
+    list.append(h('div', { class: 'empty' },
+      h('p', { text: 'Belum ada akun. Tambahkan akun Minecraft pertamamu, lalu bot akan masuk dan mengirim /login sendiri.' }),
+      h('button', { class: 'btn primary', type: 'button', onclick: openAdd, text: 'Tambah akun' })));
+  } else {
+    bots.forEach((b, i) => list.append(rowEl(b, i)));
+  }
+  updateCount();
+  if (openId && bots.some(b => b.id === openId)) { const id = openId; openId = null; expand(id); }
+}
+function updateCount() {
+  const el = document.getElementById('count');
+  if (el) el.textContent = `${bots.filter(b => b.status === 'online').length} dari ${bots.length} akun online`;
+  updateTiles();
+}
+function rowEl(b, idx = 0) {
+  const row = h('div', { class: 'row', id: 'row-' + b.id });
+  row.style.setProperty('--hue', String(hash(String(b.mcUser).toLowerCase()) % 360));   // warna pita unik per akun
+  row.style.setProperty('--i', String(idx));
+  const fig = new Image();
+  fig.className = 'figure'; fig.alt = ''; fig.loading = 'lazy'; fig.decoding = 'async'; fig.hidden = true;
+  fig.onload = () => { fig.hidden = false; };
+  fig.src = `https://mc-heads.net/body/${encodeURIComponent(b.mcUser)}/180`;
+  const head = h('button', { class: 'headbtn', type: 'button', 'aria-expanded': 'false', onclick: () => toggleOpen(b.id) },
+    avatar(b.mcUser, 40),
+    h('span', { class: 'who' },
+      h('span', { class: 'nm', text: b.mcUser }),
+      h('span', { class: 'sub' }, h('span', { class: 'dot' }), h('span', { class: 'stx' }), h('span', { class: 'upt' }), h('span', { class: 'vit' }))));
+  const go = h('button', { class: 'btn small go', type: 'button', onclick: () => toggleRun(b, go) });
+  row.append(fig,
+    h('div', { class: 'rowhead' }, head, h('div', { class: 'acts' }, go)),
+    h('div', { class: 'cardbody' }, h('div', { class: 'hudslot' }), h('div', { class: 'hotslot' }), h('div', { class: 'task' })));
+  patchRow(b, row);
+  return row;
+}
+function patchRow(b, row) {
+  row = row || document.getElementById('row-' + b.id);
+  if (!row) return;
+  const s = statusInfo(b);
+  row.dataset.st = s.cls;
+  row.querySelector('.stx').textContent = s.txt;
+  row.querySelector('.upt').textContent = upText(b);
+  const sv0 = b.sv || {}, online = b.status === 'online';
+  row.querySelector('.vit').textContent = online && isNum(b.hp)
+    ? `HP ${fmt1(b.hp)}${isNum(b.lvl) ? '  Lv ' + b.lvl : ''}${sv0.on ? '  Survival' : ''}` : '';
+  row.querySelector('.dot').className = 'dot ' + s.cls;
+  row.classList.toggle('on', online);
+  const go = row.querySelector('.go');
+  go.textContent = b.desired ? 'Hentikan' : 'Jalankan';
+  go.classList.toggle('primary', !b.desired);
+  // HUD (hati, lapar, XP) dan tas hanya dibuat ulang kalau nilainya berubah
+  const hudKey = online && isNum(b.hp) ? `${Math.round(b.hp)}|${Math.round(isNum(b.food) ? b.food : 20)}|${b.lvl}|${Math.round((b.xp || 0) * 50)}` : 'off';
+  if (row._hudKey !== hudKey) {
+    row._hudKey = hudKey;
+    row.querySelector('.hudslot').replaceChildren(...(hudKey === 'off' ? [] : [hudEl(b)]));
+  }
+  const hotKey = online && sv0.on && sv0.inv && sv0.inv.length ? JSON.stringify(sv0.inv) : 'off';
+  if (row._hotKey !== hotKey) {
+    row._hotKey = hotKey;
+    row.querySelector('.hotslot').replaceChildren(...(hotKey === 'off' ? [] : [hotEl(b)]));
+  }
+  const tk = online ? (sv0.task || b.aiTask || '') : '';
+  row.querySelector('.task').textContent = tk ? '▸ ' + tk : (online ? '' : 'Bot tidak aktif');
+  updateCount();
+  if (openId === b.id) { const d = row.querySelector('.detail'); if (d) patchStats(b, d); }
+}
+
+// kartu sedikit miring + kilau mengikuti kursor (hanya perangkat dengan mouse; ringan, via rAF)
+(() => {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let cur = null, raf = 0, last = null;
+  const reset = el => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest && e.target.closest('.cards>.row:not(.open)');
+    if (cur && cur !== card) reset(cur);
+    cur = card; last = e;
+    if (!card || raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      if (!cur) return;
+      const r = cur.getBoundingClientRect(), px = (last.clientX - r.left) / r.width - 0.5, py = (last.clientY - r.top) / r.height - 0.5;
+      cur.style.setProperty('--rx', (py * -6).toFixed(2) + 'deg'); cur.style.setProperty('--ry', (px * 8).toFixed(2) + 'deg');
+      cur.style.setProperty('--gx', (px * 100 + 50).toFixed(0) + '%'); cur.style.setProperty('--gy', (py * 100 + 50).toFixed(0) + '%');
+    });
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { if (cur) reset(cur); cur = null; });
+})();
+
+async function toggleRun(b, btn) {
+  btn.disabled = true;
+  try {
+    const d = await api('POST', `/api/bots/${b.id}/${b.desired ? 'stop' : 'start'}`);
+    Object.assign(b, d.bot);
+    patchRow(b);
+    pollLog();
+  } catch (e) { toast(e.message, true); }
+  finally { btn.disabled = false; }
+}
+function toggleOpen(id) {
+  const was = openId;
+  if (was) collapse(was);
+  if (was !== id) expand(id);
+}
+function collapse(id) {
+  const row = document.getElementById('row-' + id);
+  if (row) {
+    row.classList.remove('open');
+    row.querySelector('.headbtn').setAttribute('aria-expanded', 'false');
+    const d = row.querySelector('.detail');
+    if (d) d.remove();
+  }
+  closeLog();
+  openId = null;
+}
+function expand(id) {
+  const b = bots.find(x => x.id === id);
+  const row = document.getElementById('row-' + id);
+  if (!b || !row) return;
+  openId = id;
+  row.classList.add('open');
+  row.querySelector('.headbtn').setAttribute('aria-expanded', 'true');
+  row.append(detailEl(b));
+}
+async function save(b, patch) {
+  const d = await api('PUT', '/api/bots/' + b.id, patch);
+  Object.assign(b, d.bot);
+}
+function sw(label, sub, on, onChange) {
+  const btn = h('button', { class: 'sw', type: 'button', role: 'switch', 'aria-checked': String(!!on), 'aria-label': label }, h('span', { class: 'knob' }));
+  btn.addEventListener('click', async () => {
+    const v = btn.getAttribute('aria-checked') !== 'true';
+    btn.setAttribute('aria-checked', String(v));
+    try { await onChange(v); }
+    catch (e) { btn.setAttribute('aria-checked', String(!v)); toast(e.message, true); }
+  });
+  return h('div', { class: 'swrow' }, h('div', {}, h('div', { class: 'swt', text: label }), h('div', { class: 'sws', text: sub })), btn);
+}
+function cmdEditor(initial, onChange) {
+  let cmds = [...initial];
+  const list = h('div', { class: 'cmds' });
+  const input = h('input', { type: 'text', placeholder: '/perintah lain', maxLength: 100, autocomplete: 'off', autocapitalize: 'off', spellcheck: false, 'aria-label': 'Perintah tambahan' });
+  async function commit(next) {
+    try { await onChange(next); cmds = next; draw(); }
+    catch (e) { toast(e.message, true); return false; }
+    return true;
+  }
+  function draw() {
+    list.replaceChildren(
+      h('div', { class: 'cmd lock' }, lockIcon(), h('code', { text: '/login ••••••' }), h('span', { class: 'tag', text: 'wajib, otomatis' })),
+      ...cmds.map((c, i) => h('div', { class: 'cmd' },
+        h('code', { text: c }),
+        h('button', { class: 'x', type: 'button', 'aria-label': 'Hapus ' + c, onclick: () => commit(cmds.filter((_, j) => j !== i)) }, '×'))));
+  }
+  async function add() {
+    let v = input.value.trim().replace(/\s+/g, ' ');
+    if (!v) return;
+    if (!v.startsWith('/')) v = '/' + v;
+    if (/^\/(login|log|l)(\s|$)/i.test(v)) return toast('/login sudah otomatis', true);
+    if (cmds.includes(v)) return toast('Perintah itu sudah ada', true);
+    if (cmds.length >= 10) return toast('Maksimal 10 perintah tambahan', true);
+    if (await commit([...cmds, v])) input.value = '';
+  }
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  draw();
+  return h('div', {}, list, h('div', { class: 'addrow' }, input, h('button', { class: 'btn', type: 'button', onclick: add, text: 'Tambah' })));
+}
+function detailEl(b) {
+  const newPw = h('input', { type: 'password', placeholder: 'Password Minecraft baru', autocomplete: 'off', maxLength: 64, 'aria-label': 'Password Minecraft baru' });
+  const left = h('div', { class: 'dcol' },
+    h('h3', { class: 'sh', text: 'Fitur' }),
+    sw('Auto eat', 'Makan sendiri kalau lapar, selama ada makanan di inventory.', b.autoEat, v => save(b, { autoEat: v })),
+    sw('Anti AFK', 'Gerak kecil acak supaya tidak ditendang karena AFK.', b.antiAfk, v => save(b, { antiAfk: v })),
+    h('h3', { class: 'sh', text: 'Perintah setelah masuk' }),
+    cmdEditor(b.commands, next => save(b, { commands: next })),
+    h('p', { class: 'hint', text: 'Dijalankan berurutan setelah /login, jeda 2,5 detik.' }),
+    h('button', {
+      class: 'btn small', type: 'button', text: 'Jalankan ulang perintah',
+      onclick: async () => { try { await api('POST', `/api/bots/${b.id}/commands`); toast('Perintah dikirim ulang'); pollLog(); } catch (e) { toast(e.message, true); } },
+    }),
+    h('h3', { class: 'sh', text: 'Password Minecraft' }),
+    h('div', { class: 'addrow' }, newPw, h('button', {
+      class: 'btn', type: 'button', text: 'Simpan',
+      onclick: async () => {
+        if (!newPw.value) return;
+        try { await save(b, { mcPass: newPw.value }); newPw.value = ''; toast('Password disimpan'); }
+        catch (e) { toast(e.message, true); }
+      },
+    })),
+    h('p', { class: 'hint', text: 'Dipakai untuk /login otomatis di tiap masuk.' }),
+    h('h3', { class: 'sh', text: 'Hapus akun' }),
+    h('button', {
+      class: 'btn danger small', type: 'button', text: 'Hapus akun ini',
+      onclick: async () => {
+        if (!await confirmBox('Hapus akun?', `${b.mcUser} akan dihentikan dan dihapus dari panel.`, 'Hapus')) return;
+        try {
+          await api('DELETE', '/api/bots/' + b.id);
+          bots = bots.filter(x => x.id !== b.id);
+          closeLog(); openId = null; drawBots();
+          toast('Akun dihapus');
+        } catch (e) { toast(e.message, true); }
+      },
+    }));
+  const log = h('div', { class: 'log', tabindex: 0, role: 'log', 'aria-label': 'Log Minecraft' });
+  const aiLog = h('div', { class: 'log', tabindex: 0, role: 'log', 'aria-label': 'Log AI', hidden: true });
+  const logTabMc = h('button', { class: 'btn small logtab', type: 'button', text: 'Minecraft', 'aria-pressed': 'true', onclick: () => { log.hidden=false; aiLog.hidden=true; logTabMc.setAttribute('aria-pressed','true'); logTabAi.setAttribute('aria-pressed','false'); log.scrollTop=log.scrollHeight; } });
+  const logTabAi = h('button', { class: 'btn small logtab', type: 'button', text: '🤖 AI LOG', 'aria-pressed': 'false', onclick: () => { log.hidden=true; aiLog.hidden=false; logTabMc.setAttribute('aria-pressed','false'); logTabAi.setAttribute('aria-pressed','true'); if (!aiLog.childElementCount) appendLog(aiLog, [{t:Date.now(),k:'ai',m:'AI Log siap. Aktifkan AI untuk melihat scan dan keputusan Groq.',a:[]}]); aiLog.scrollTop=aiLog.scrollHeight; } });
+  const msg = h('input', { type: 'text', placeholder: 'Ketik chat atau /perintah', maxLength: 256, autocomplete: 'off', autocapitalize: 'off', 'aria-label': 'Pesan' });
+  const sendMsg = async () => {
+    const v = msg.value.trim();
+    if (!v) return;
+    msg.value = '';
+    try { await api('POST', `/api/bots/${b.id}/chat`, { msg: v }); pollLog(); }
+    catch (e) { toast(e.message, true); }
+  };
+  msg.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendMsg(); } });
+  const right = h('div', { class: 'dcol' },
+    h('div', { class: 'logtools' }, h('h3', { class: 'sh', text: 'Konsol Minecraft & AI' })), h('div', { class: 'logtabs' }, logTabMc, logTabAi, h('button', { class: 'btn small logclear', type: 'button', text: 'Clear log', onclick: () => { log.replaceChildren(); aiLog.replaceChildren(); } })), log, aiLog,
+    h('div', { class: 'addrow' }, msg, h('button', { class: 'btn', type: 'button', onclick: sendMsg, text: 'Kirim' })));
+  logState.id = b.id; logState.after = 0; logState.el = log; logState.aiEl = aiLog;
+  pollLog();
+  const d = h('div', { class: 'detail' }, ctlEl(b), left, right);
+  patchStats(b, d);
+  return d;
+}
+function meter(key, label, cls) {
+  return h('div', { class: 'meter' }, h('span', { class: 'dim', text: label }),
+    h('div', { class: 'mbar ' + cls }, h('i', { 'data-b': key })), h('b', { 'data-f': key, text: '-' }));
+}
+const fact = (key, label) => h('div', { class: 'fact' }, h('span', { text: label }), h('b', { 'data-f': key, text: '-' }));
+
+function ctlEl(b) {
+  const send = (dir, on) => api('POST', `/api/bots/${b.id}/move`, { dir, on }).catch(e => toast(e.message, true));
+  const hold = (dir, label) => {
+    const el = h('button', { class: 'btn pad-' + dir, type: 'button', text: label });
+    let held = false;
+    const down = e => {
+      e.preventDefault();
+      if (held || el.disabled) return;
+      held = true; el.classList.add('hold'); send(dir, true);
+      try { el.setPointerCapture(e.pointerId); } catch { /* tidak wajib */ }
+    };
+    const up = () => { if (!held) return; held = false; el.classList.remove('hold'); send(dir, false); };
+    el.addEventListener('pointerdown', down);
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => el.addEventListener(t, up));
+    el.addEventListener('contextmenu', e => e.preventDefault());
+    el.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down({ preventDefault() {}, pointerId: -1 }); });
+    el.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') up(); });
+    return el;
+  };
+  const sneak = h('button', { class: 'btn pad-sneak', type: 'button', 'aria-pressed': 'false', text: 'Jongkok' });
+  sneak.addEventListener('click', () => {
+    const on = sneak.getAttribute('aria-pressed') !== 'true';
+    sneak.setAttribute('aria-pressed', String(on));
+    send('sneak', on);
+  });
+  const pad = h('div', { class: 'pad device-pad' },
+    hold('forward', 'Maju'), hold('left', 'Kiri'), hold('back', 'Mundur'),
+    hold('right', 'Kanan'), hold('jump', 'Lompat'), sneak);
+  const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  const smallScreen = window.matchMedia('(max-width: 760px)').matches;
+  const useAnalog = coarsePointer || smallScreen;
+  const controlArea = h('div', { class: 'control-area ' + (useAnalog ? 'mobile-controls' : 'desktop-controls') });
+  if (useAnalog) {
+    const stick = h('div', { class: 'move-stick', role: 'application', 'aria-label': 'Analog gerakan' },
+      h('div', { class: 'stick-ring' }), h('div', { class: 'stick-knob' }));
+    let active = false, activeDir = null;
+    const release = () => {
+      if (activeDir) send(activeDir, false);
+      activeDir = null; active = false;
+      stick.classList.remove('active');
+      stick.style.setProperty('--stick-x', '0px');
+      stick.style.setProperty('--stick-y', '0px');
+    };
+    const updateStick = e => {
+      if (!active) return;
+      const r = stick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const dx = e.clientX - cx, dy = e.clientY - cy, max = r.width * .34;
+      const dist = Math.hypot(dx, dy), scale = Math.min(1, max / Math.max(1, dist));
+      const x = dx * scale, y = dy * scale;
+      stick.style.setProperty('--stick-x', x + 'px');
+      stick.style.setProperty('--stick-y', y + 'px');
+      stick.classList.add('active');
+      let next = null;
+      if (dist > 13) {
+        const angle = Math.atan2(dy, dx);
+        if (angle >= -Math.PI/4 && angle < Math.PI/4) next = 'right';
+        else if (angle >= Math.PI/4 && angle < 3*Math.PI/4) next = 'back';
+        else if (angle >= -3*Math.PI/4 && angle < -Math.PI/4) next = 'forward';
+        else next = 'left';
+      }
+      if (next !== activeDir) {
+        if (activeDir) send(activeDir, false);
+        if (next) send(next, true);
+        activeDir = next;
+      }
+    };
+    stick.addEventListener('pointerdown', e => { e.preventDefault(); active = true; stick.setPointerCapture(e.pointerId); updateStick(e); });
+    stick.addEventListener('pointermove', updateStick);
+    ['pointerup','pointercancel','lostpointercapture'].forEach(ev => stick.addEventListener(ev, release));
+    controlArea.append(stick, h('div', { class: 'mobile-control-note', text: 'Geser analog untuk bergerak' }));
+  } else {
+    controlArea.append(h('div', { class: 'keyboard-hint' },
+      h('div', { class: 'keycap-row' }, h('kbd', { text: 'W' })),
+      h('div', { class: 'keycap-row' }, h('kbd', { text: 'A' }), h('kbd', { text: 'S' }), h('kbd', { text: 'D' })),
+      h('p', { text: 'WASD bergerak · Space lompat · Shift jongkok' })));
+    const keyDirs = { w:'forward', a:'left', s:'back', d:'right', ' ':'jump' };
+    const heldKeys = new Set();
+    const isTyping = () => ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);
+    const keyDown = e => {
+      if (!pad.isConnected || isTyping() || !document.getElementById('row-' + b.id)?.classList.contains('open')) return;
+      const key = e.key.toLowerCase(), dir = keyDirs[key];
+      if (key === 'shift') { if (!e.repeat) { e.preventDefault(); heldKeys.add(key); send('sneak', true); } return; }
+      if (!dir || e.repeat) return;
+      e.preventDefault(); heldKeys.add(key); send(dir, true);
+    };
+    const keyUp = e => {
+      const key = e.key.toLowerCase(), dir = keyDirs[key];
+      if (heldKeys.has(key) && dir) { heldKeys.delete(key); send(dir, false); }
+      if (key === 'shift') send('sneak', false);
+    };
+    window.addEventListener('keydown', keyDown);
+    window.addEventListener('keyup', keyUp);
+    window.addEventListener('blur', () => { heldKeys.forEach(k => keyDirs[k] && send(keyDirs[k], false)); heldKeys.clear(); send('sneak', false); });
+  }
+
+  const cmd = h('input', { type: 'text', placeholder: '/move survival', maxLength: 100, autocomplete: 'off', autocapitalize: 'off', spellcheck: false, 'aria-label': 'Perintah masuk survival' });
+  cmd.value = b.survivalCmd || '';
+  const go = h('button', {
+    class: 'btn primary', type: 'button', 'data-sv': 'go', text: 'Mulai survival',
+    onclick: async () => {
+      go.disabled = true;
+      try {
+        const d = await api('POST', `/api/bots/${b.id}/survival`, { on: !(b.sv && b.sv.on) });
+        Object.assign(b, d.bot);
+        pollLog();
+      } catch (e) { toast(e.message, true); }
+      finally { patchRow(b); }
+    },
+  });
+  const scanOut = h('div', { class: 'scanout', 'data-f': 'scan', role: 'status' });
+  const taskOut = h('div', { class: 'scanout', role: 'status', text: `Aktivitas bot: ${(b.sv && b.sv.task) || 'Siaga'}` });
+  const scan = async () => {
+    try {
+      const r = await api('GET', `/api/bots/${b.id}/scan`);
+      const fmt = o => Object.entries(o).map(([k, v]) => `${k} ${v}`).join(', ');
+      scanOut.textContent = `Dalam 16 blok. Blok: ${fmt(r.blocks) || 'tidak ada yang menarik'}. Mob: ${fmt(r.mobs) || 'tidak ada'}.`;
+    } catch (e) { toast(e.message, true); }
+  };
+
+  const rootAi = h('section', { class: 'ai-box' },
+    h('div', { class: 'ai-head' }, h('strong', { text: '🤖 Zexzo AI — Groq' }), h('span', { class: 'hint', text: b.aiHasKey ? 'API key tersimpan aman di server' : 'API key belum disimpan' })),
+    h('label', { class: 'fld' }, h('span', { class: 'flab', text: 'Groq API Key' }), h('input', { type: 'password', autocomplete: 'new-password', placeholder: b.aiHasKey ? '•••••••••••••• (sudah tersimpan)' : 'Tempel API key Groq di sini', 'data-ai-key': '1' })),
+    h('label', { class: 'fld' }, h('span', { class: 'flab', text: 'Model Groq (hanya model chat; model audio seperti whisper disembunyikan)' }), (() => { const cur = b.aiModel || 'qwen/qwen3.8-27b'; const sel = h('select', { 'data-ai-model': '1' }, h('option', { value: cur, text: cur + ' — dipakai sekarang' })); sel.value = cur; return sel; })()),
+    h('div', { class: 'toolrow' },
+      h('button', { class: 'btn small', type: 'button', text: '↻ Muat model chat', onclick: async () => {
+        const select = rootAi.querySelector('[data-ai-model]');
+        try {
+          const d = await api('GET', `/api/bots/${b.id}/ai-models`);
+          const chat = d.models.filter(m => m.chat);
+          const current = select.value || b.aiModel;
+          select.replaceChildren(...chat.map(m => h('option', { value: m.id, text: `${m.id}${m.owned_by ? ` — ${m.owned_by}` : ''}` })));
+          if (current && !chat.some(m => m.id === current)) select.prepend(h('option', { value: current, text: current + ' — (bukan model chat?)' }));
+          select.value = current;
+          toast(`${chat.length} model chat dimuat (${d.models.length - chat.length} model audio/pengaman disembunyikan)`);
+        } catch (e) { toast(e.message, true); }
+      } }),
+      h('button', { class: 'btn small', type: 'button', text: '🧪 Tes AI', onclick: async ev => {
+        const btn = ev.currentTarget, out = rootAi.querySelector('[data-ai-out]');
+        const model = rootAi.querySelector('[data-ai-model]').value, key = rootAi.querySelector('[data-ai-key]').value.trim();
+        btn.disabled = true;
+        out.replaceChildren(h('span', { class: 'dim', text: `Menguji ${model} …` }));
+        try {
+          const d = await api('POST', `/api/bots/${b.id}/ai-test`, { model, key: key || undefined });
+          out.replaceChildren(
+            h('b', { class: d.ok ? 'ok' : 'no', text: d.ok ? `✅ ${d.model} berfungsi (${d.ms} ms)` : `❌ ${d.model} gagal` }),
+            h('span', { text: d.ok ? `Format JSON: ${d.json ? 'valid ✔' : 'TIDAK rapi — AI pilot bisa salah baca'}` : d.error }),
+            d.text ? h('span', { class: 'dim', text: `Balasan: ${d.text}` }) : null);
+        } catch (e) { out.replaceChildren(h('b', { class: 'no', text: '❌ ' + e.message })); }
+        finally { btn.disabled = false; }
+      } }),
+      h('button', { class: 'btn small primary', type: 'button', text: '🔎 Cari model terbaik', onclick: async ev => {
+        const btn = ev.currentTarget, out = rootAi.querySelector('[data-ai-out]'), select = rootAi.querySelector('[data-ai-model]');
+        const key = rootAi.querySelector('[data-ai-key]').value.trim();
+        btn.disabled = true;
+        out.replaceChildren(h('span', { class: 'dim', text: 'Menguji semua model chat… (bisa sampai 1 menit)' }));
+        const useModel = async id => {
+          if (![...select.options].some(o => o.value === id)) select.append(h('option', { value: id, text: id }));
+          select.value = id;
+          try { const d = await api('POST', `/api/bots/${b.id}/ai`, { model: id }); if (d.bot) Object.assign(b, d.bot); toast(`Model diganti ke ${id}`); }
+          catch (e) { toast(e.message, true); }
+        };
+        try {
+          const d = await api('POST', `/api/bots/${b.id}/ai-scan`, { key: key || undefined });
+          out.replaceChildren(
+            h('b', { text: d.recommended ? `Rekomendasi: ${d.recommended}` : 'Tidak ada model yang berfungsi (cek API key / jatah)' }),
+            h('span', { class: 'dim', text: `${d.results.length} model chat diuji, ${d.hidden} model audio/pengaman dilewati. ✔ = JSON valid, ≈ = menjawab tapi JSON kurang rapi.` }),
+            ...d.results.map(r => h('div', { class: 'ai-model' },
+              h('span', { class: r.ok ? 'ok' : 'no', text: r.ok ? (r.json ? '✔' : '≈') : '✖' }),
+              h('span', { class: 'id', text: r.id }),
+              h('span', { class: 'dim', text: r.ok ? `${r.ms} ms` : r.error }),
+              r.ok ? h('button', { class: 'btn small', type: 'button', text: 'Pakai', onclick: () => useModel(r.id) }) : null)));
+        } catch (e) { out.replaceChildren(h('b', { class: 'no', text: '❌ ' + e.message })); }
+        finally { btn.disabled = false; }
+      } })),
+    h('div', { class: 'ai-out', 'data-ai-out': '1' }),
+    (() => {
+      const toggle = h('button', { class: b.aiEnabled ? 'btn danger' : 'btn primary', type: 'button', text: b.aiEnabled ? '● AI ON — Matikan AI' : '○ AI OFF — Nyalakan AI', 'data-ai-toggle': '1', onclick: async () => {
+        toggle.disabled = true;
+        try {
+          const d = await api('POST', `/api/bots/${b.id}/ai`, { enabled: !b.aiEnabled });
+          Object.assign(b, d.bot);
+          toggle.textContent = b.aiEnabled ? '● AI ON — Matikan AI' : '○ AI OFF — Nyalakan AI';
+          toggle.className = b.aiEnabled ? 'btn danger' : 'btn primary';
+          toast(b.aiEnabled ? 'AI aktif; Survival otomatis dinyalakan jika belum berjalan.' : 'AI dimatikan; Survival tetap berjalan.');
+          pollLog();
+        } catch (e) { toast(e.message, true); }
+        finally { toggle.disabled = false; }
+      }});
+      return toggle;
+    })(),
+    h('label', { class: 'checkline' }, h('input', { type: 'checkbox', 'data-ai-tpa': '1', checked: b.autoTpaAccept !== false }), h('span', { text: 'Otomatis /tpaccept saat ada permintaan TPA' })),
+    h('label', { class: 'fld' }, h('span', { class: 'flab', text: 'Mode AI (full = AI melihat sekitar & mengendalikan bot, jauh lebih boros token)' }), h('select', { 'data-ai-mode': '1' },
+      h('option', { value: 'rescue', text: 'Bantu saat macet (disarankan)', selected: (b.aiMode || 'rescue') === 'rescue' }),
+      h('option', { value: 'full', text: 'Full kontrol AI', selected: b.aiMode === 'full' }),
+      h('option', { value: 'planner', text: 'Planner saja (tanpa pilot)', selected: b.aiMode === 'planner' }))),
+    h('label', { class: 'fld' }, h('span', { class: 'flab', text: 'Command pulang jika token AI habis (contoh: /home rumah)' }), h('input', { type: 'text', placeholder: '/home rumah', value: b.aiHomeCmd || '', maxlength: 60, 'data-ai-home': '1' })),
+    h('div', { class: 'svrow' },
+      h('button', { class: 'btn primary', type: 'button', text: 'Simpan & Terapkan', onclick: async () => {
+        const key = rootAi.querySelector('[data-ai-key]').value;
+        const model = rootAi.querySelector('[data-ai-model]').value;
+        const autoTpaAccept = rootAi.querySelector('[data-ai-tpa]').checked;
+        const homeCmd = rootAi.querySelector('[data-ai-home]').value;
+        const aiMode = rootAi.querySelector('[data-ai-mode]').value;
+        try { const d = await api('POST', `/api/bots/${b.id}/ai`, { key, model, autoTpaAccept, homeCmd, aiMode }); Object.assign(b, d.bot); rootAi.querySelector('[data-ai-key]').value = ''; rootAi.querySelector('.ai-head .hint').textContent = b.aiHasKey ? 'API key tersimpan aman di server' : 'API key belum disimpan'; toast('Pengaturan AI disimpan'); }
+        catch (e) { toast(e.message, true); }
+      } }),
+      h('button', { class: 'btn danger', type: 'button', text: 'Hapus API Key', onclick: async () => {
+        try { const d = await api('POST', `/api/bots/${b.id}/ai`, { removeKey: true }); Object.assign(b, d.bot); rootAi.querySelector('[data-ai-key]').value = ''; const t=rootAi.querySelector('[data-ai-toggle]'); if(t){t.textContent='○ AI OFF — Nyalakan AI';t.className='btn primary';} rootAi.querySelector('.ai-head .hint').textContent = 'API key belum disimpan'; toast('API key dihapus'); }
+        catch (e) { toast(e.message, true); }
+      } })),
+    h('p', { class: 'hint', text: 'Scan blok tiap 10 detik dan scan inventory tiap 20 detik (hanya dicatat saat berubah). Groq memberi arahan strategi tiap sekitar 60 detik. Mode "Bantu saat macet": AI melihat peta mini sekitar bot dan memberi aksi arah (kiri/kanan/atas/bawah, gali, tangga, tumpuk blok) hanya ketika bot macet; "Full kontrol" memakai AI terus-menerus dan jauh lebih boros token. Siklus: bermain maksimal 5 jam, istirahat 1 jam. Kalau token habis, bot kembali ke home.' }));
+
+  return h('div', { class: 'ctl' },
+    h('div', {},
+      h('h3', { class: 'sh', text: 'Status' }),
+      h('div', { class: 'meters' }, meter('hp', 'Nyawa', 'hp'), meter('food', 'Lapar', 'fd'), meter('xp', 'XP', 'xp')),
+      h('div', { class: 'facts' }, fact('lvl', 'Level'), fact('play', 'Waktu main'), fact('sess', 'Sesi ini'), fact('pos', 'Posisi')),
+      h('p', { class: 'hint', text: 'Waktu main dihitung dari lamanya bot online lewat panel ini.' })),
+    h('div', {},
+      h('h3', { class: 'sh', text: 'Kontrol' }), controlArea, pad,
+      h('p', { class: 'hint control-hint', text: useAnalog ? 'Analog untuk bergerak. Tombol lompat dan jongkok tetap tersedia.' : 'WASD untuk bergerak, Space untuk lompat, Shift untuk jongkok.' })),
+    h('div', { class: 'svbox' },
+      h('h3', { class: 'sh', text: 'Survival otomatis' }),
+      h('div', { class: 'svtask-live' }, h('strong', { text: 'Aktivitas bot sekarang' }), h('span', { 'data-f': 'svtask', text: 'Menunggu status…' })),
+      h('div', { class: 'svrow' }, go,
+        h('button', { class: 'btn', type: 'button', text: '🍖 Makan sekarang', onclick: async () => {
+          try { await api('POST', `/api/bots/${b.id}/eat`, {}); toast('Perintah makan dikirim'); pollLog(); }
+          catch (e) { toast(e.message, true); }
+        }}),
+        h('button', { class: 'btn', type: 'button', text: 'Scan sekitar', onclick: scan })),
+      h('div', { class: 'toolrow' },
+        h('button', { class: 'btn', type: 'button', text: '🎒 Inventory', onclick: () => openInventory(b.id) }),
+        h('button', { class: 'btn', type: 'button', text: '🗺️ Map 2D', onclick: () => openMap(b.id) }),
+        h('button', { class: 'btn', type: 'button', text: '🧊 3D View', onclick: () => open3DView(b.id) })),
+      h('div', { class: 'chips', 'data-f': 'inv' }),
+      scanOut,
+      h('p', { class: 'hint', text: 'Bot menebang kayu, craft alat, menambang batu dan besi, memakai furnace, makan, berburu, dan melawan monster. Berhenti sendiri kalau mati, pindah dunia, atau mode game bukan survival. Kalau sudah mati, tekan Mulai survival lagi.' }),
+      rootAi,
+      h('label', { class: 'fld' }, h('span', { class: 'flab', text: 'Perintah pindah ke world survival' }),
+        h('div', { class: 'addrow' }, cmd, h('button', {
+          class: 'btn', type: 'button', text: 'Simpan',
+          onclick: async () => { try { await save(b, { survivalCmd: cmd.value.trim() }); toast('Tersimpan'); } catch (e) { toast(e.message, true); } },
+        })),
+        h('span', { class: 'hint', text: 'Dikirim sekali saat Mulai survival ditekan. Kosongkan kalau bot sudah ada di world survival.' }))));
+}
+
+function patchStats(b, root) {
+  const on = b.status === 'online';
+  const $ = sel => root.querySelector(sel);
+  const set = (k, txt) => { const e = $(`[data-f="${k}"]`); if (e) e.textContent = txt; };
+  const bar = (k, f) => { const e = $(`[data-b="${k}"]`); if (e) e.style.width = Math.max(0, Math.min(1, f)) * 100 + '%'; };
+  set('hp', on && isNum(b.hp) ? `${fmt1(b.hp)}/20` : '-');
+  bar('hp', on && isNum(b.hp) ? b.hp / 20 : 0);
+  set('food', on && isNum(b.food) ? `${fmt1(b.food)}/20` : '-');
+  bar('food', on && isNum(b.food) ? b.food / 20 : 0);
+  set('xp', on && isNum(b.xp) ? Math.round(b.xp * 100) + '%' : '-');
+  bar('xp', on && isNum(b.xp) ? b.xp : 0);
+  set('lvl', on && isNum(b.lvl) ? String(b.lvl) : '-');
+  set('play', playText(b.play));
+  set('sess', on ? upText(b) : '-');
+  set('pos', on && b.pos ? b.pos.join(', ') : '-');
+  const sv = b.sv || {};
+  const run = on && !!sv.on;
+  root.querySelectorAll('.pad .btn').forEach(x => { x.disabled = !on || run; });
+  const sn = $('.pad-sneak');
+  if (sn && (!on || run)) sn.setAttribute('aria-pressed', 'false');
+  set('svtask', !on ? 'Bot belum online' : b.aiResting ? 'Istirahat AI · dijadwalkan 1 jam' : run ? `${sv.task || 'Menjalankan survival'}${sv.kills ? ` · ${sv.kills} mob dikalahkan` : ''}` : 'Siaga · Survival otomatis tidak berjalan');
+  const g = $('[data-sv="go"]');
+  if (g) {
+    g.textContent = run ? 'Hentikan survival' : 'Mulai survival';
+    g.disabled = !on || b.svOk === false;
+    g.classList.toggle('primary', !run);
+    g.classList.toggle('danger', run);
+  }
+  const chips = $('[data-f="inv"]');
+  if (chips) {
+    const inv = on && sv.inv && sv.inv.length ? sv.inv : [];
+    chips.replaceChildren(...(inv.length
+      ? inv.map(([n, c]) => h('span', { class: 'chip', text: `${n.replace(/_/g, ' ')} ${c}` }))
+      : [h('span', { class: 'dim', text: on ? 'Inventory kosong' : '-' })]));
+  }
+}
+
+function closeLog() { logState.id = null; logState.el = null; logState.aiEl = null; logState.after = 0; }
+function appendLog(el, lines) {
+  const near = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+  for (const l of lines) {
+    const d = new Date(l.t);
+    const hhmmss = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+    el.append(h('div', { class: 'ln k-' + l.k }, h('span', { class: 't', text: hhmmss }), h('span', { text: l.m })));
+    if (Array.isArray(l.a) && l.a.length) {
+      const actions = h('div', { class: 'chat-actions' });
+      for (const a of l.a) actions.append(h('button', { class: 'chat-action', type: 'button', text: a.label || a.value, title: a.value, onclick: async () => {
+        try {
+          if (a.action === 'suggest_command') { const input=log.parentElement.querySelector('input'); if(input){input.value=a.value;input.focus();} }
+          else { await api('POST', `/api/bots/${logState.id}/chat-click`, {value:a.value,action:a.action}); pollLog(); }
+        } catch(err) { toast(err.message,true); }
+      }}));
+      el.append(actions);
+    }
+  }
+  while (el.childElementCount > 300) el.firstElementChild.remove();
+  if (near) el.scrollTop = el.scrollHeight;
+}
+async function pollLog() {
+  const { id, after, el } = logState;
+  if (!id || !el || document.hidden) return;
+  try {
+    const d = await api('GET', `/api/bots/${id}/log?after=${after}`);
+    if (logState.id !== id) return;
+    if (d.last < after) { logState.after = 0; el.replaceChildren(); if (logState.aiEl) logState.aiEl.replaceChildren(); return; } // server restart
+    if (d.lines.length) { appendLog(el, d.lines.filter(l => l.k !== 'ai')); if (logState.aiEl) appendLog(logState.aiEl, d.lines.filter(l => l.k === 'ai')); }
+    logState.after = d.last;
+  } catch (e) { if (e.status === 401) showAuth('login'); }
+}
+const FIELDS = ['status', 'up', 'desired', 'hp', 'food', 'lvl', 'xp', 'pos', 'play', 'sv', 'svOk', 'aiEnabled', 'aiTask', 'aiResting'];
+function applyBots(list) {
+  const same = list.length === bots.length && list.every(x => bots.some(b => b.id === x.id));
+  if (!same) { bots = list; drawBots(); return; }
+  for (const x of list) {
+    const b = bots.find(y => y.id === x.id);
+    for (const f of FIELDS) b[f] = x[f];
+    patchRow(b);
+  }
+}
+function startPolling() {
+  stopPolling();
+  pollT = setInterval(async () => {
+    if (document.hidden || tab !== 'bots' || !document.getElementById('list')) return;
+    try { applyBots((await api('GET', '/api/bots')).bots); }
+    catch (e) { if (e.status === 401) showAuth('login'); }
+  }, 3000);
+  logT = setInterval(pollLog, 1500);
+}
+function stopPolling() { clearInterval(pollT); clearInterval(logT); closeLog(); }
+/* ---------- dialog tambah akun ---------- */
+function openAdd() {
+  let cmds = [...(stats.defaultCommands || [])];
+  let eat = true, afk = true;
+  const u = h('input', { type: 'text', placeholder: 'Nama di game', maxLength: 16, autocomplete: 'off', autocapitalize: 'off', spellcheck: false });
+  const p = h('input', { type: 'password', placeholder: 'Password /login akun ini', maxLength: 64, autocomplete: 'new-password' });
+  const err = h('div', { class: 'err', role: 'alert' });
+  const showBtn = h('button', { class: 'btn', type: 'button', text: 'Lihat', onclick: () => { p.type = p.type === 'password' ? 'text' : 'password'; showBtn.textContent = p.type === 'password' ? 'Lihat' : 'Sembunyi'; } });
+  const body = h('div', { class: 'fields' },
+    field('Username Minecraft', u),
+    h('label', { class: 'fld' }, h('span', { class: 'flab', text: 'Password' }),
+      h('div', { class: 'pwrow' }, p, showBtn),
+      h('span', { class: 'hint', text: 'Disimpan di server ini supaya bot bisa /login sendiri. Admin bisa melihatnya, jadi jangan pakai password yang sama dengan tempat lain.' })),
+    h('div', { class: 'fld' }, h('div', { class: 'flab', text: 'Perintah setelah masuk' }), cmdEditor(cmds, async next => { cmds = next; })),
+    h('div', {}, sw('Auto eat', 'Makan sendiri kalau lapar.', true, async v => { eat = v; }),
+      sw('Anti AFK', 'Gerak kecil supaya tidak ditendang.', true, async v => { afk = v; })),
+    err);
+  modal('Tambah akun Minecraft', body, d => {
+    const create = async start => {
+      err.textContent = '';
+      try {
+        const r = await api('POST', '/api/bots', { mcUser: u.value.trim(), mcPass: p.value, commands: cmds, autoEat: eat, antiAfk: afk, start });
+        d.close();
+        bots.push(r.bot);
+        drawBots();
+        if (r.warning) toast(r.warning, true);
+        else toast(start ? 'Akun disimpan, bot menyambung' : 'Akun disimpan');
+      } catch (e) { err.textContent = e.message; }
+    };
+    return [
+      h('button', { class: 'btn', type: 'button', onclick: () => create(false), text: 'Simpan akun' }),
+      h('button', { class: 'btn primary', type: 'button', onclick: () => create(true), text: 'Simpan dan jalankan' }),
+    ];
+  });
+  u.focus();
+}
+/* ---------- tab admin ---------- */
+async function renderAdminTab(c, my) {
+  c.replaceChildren(h('p', { class: 'dim', text: 'Memuat...' }));
+  let users, abots, self;
+  try {
+    const [a, b] = await Promise.all([api('GET', '/api/admin/users'), api('GET', '/api/admin/bots')]);
+    users = a.users; self = a.me; abots = b.bots;
+  } catch (e) { c.replaceChildren(h('p', { class: 'err', text: e.message })); return; }
+  if (my !== renderToken) return;
+  const dateId = t => new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  const userRows = users.map(u => h('div', { class: 'urow' },
+    h('div', { class: 'uinfo' },
+      h('div', { class: 'uname' }, u.name, u.role === 'admin' ? h('span', { class: 'badge', text: 'admin' }) : null),
+      h('div', { class: 'umeta', text: `${u.bots} akun bot, daftar ${dateId(u.created)}` })),
+    u.key === self ? null : h('div', { class: 'uacts' },
+      h('button', {
+        class: 'btn small', type: 'button', text: 'Reset password',
+        onclick: async () => {
+          if (!await confirmBox('Reset password?', `Password panel ${u.name} diganti dengan password sementara. Dia akan keluar dari semua sesi.`, 'Reset')) return;
+          try {
+            const r = await api('POST', `/api/admin/users/${encodeURIComponent(u.key)}/reset`);
+            modal('Password baru untuk ' + u.name,
+              h('div', {}, h('p', { class: 'dim', text: 'Kirim ke user. Dia bisa menggantinya di Pengaturan setelah masuk.' }), h('div', { class: 'secret', text: r.password })),
+              d => [
+                h('button', { class: 'btn', type: 'button', text: 'Salin', onclick: async () => { try { await navigator.clipboard.writeText(r.password); toast('Tersalin'); } catch { toast('Tekan lama teksnya untuk menyalin', true); } } }),
+                h('button', { class: 'btn primary', type: 'button', text: 'Selesai', onclick: () => d.close() }),
+              ]);
+          } catch (e) { toast(e.message, true); }
+        },
+      }),
+      h('button', {
+        class: 'btn danger small', type: 'button', text: 'Hapus',
+        onclick: async () => {
+          if (!await confirmBox('Hapus user?', `${u.name} dan semua akun bot miliknya akan dihapus.`, 'Hapus')) return;
+          try { await api('DELETE', '/api/admin/users/' + encodeURIComponent(u.key)); toast('User dihapus'); renderTab(); }
+          catch (e) { toast(e.message, true); }
+        },
+      }))));
+  const botRows = abots.length ? abots.map(b => {
+    const s = statusInfo(b);
+    const pw = h('span', { class: 'pwshow' });
+    const reveal = h('button', { class: 'btn small', type: 'button', text: 'Lihat password', onclick: () => {
+      const shown = !!pw.textContent;
+      pw.textContent = shown ? '' : b.mcPass;
+      reveal.textContent = shown ? 'Lihat password' : 'Sembunyikan';
+    } });
+    return h('div', { class: 'urow' }, avatar(b.mcUser, 32),
+      h('div', { class: 'uinfo' },
+        h('div', { class: 'uname', text: b.mcUser }),
+        h('div', { class: 'umeta', text: `milik ${b.owner}, ${s.txt.toLowerCase()}` }), pw),
+      h('div', { class: 'uacts' }, reveal,
+        h('button', {
+          class: 'btn danger small', type: 'button', text: 'Hapus',
+          onclick: async () => {
+            if (!await confirmBox('Hapus akun bot?', `${b.mcUser} milik ${b.owner} akan dihapus.`, 'Hapus')) return;
+            try { await api('DELETE', '/api/bots/' + b.id); toast('Akun dihapus'); renderTab(); }
+            catch (e) { toast(e.message, true); }
+          },
+        })));
+  }) : [h('div', { class: 'urow dim', text: 'Belum ada akun bot.' })];
+  c.replaceChildren(
+    h('section', { class: 'sect' }, h('h2', { text: 'Pengguna' }), h('div', { class: 'panel' }, userRows)),
+    h('section', { class: 'sect' }, h('h2', { text: 'Semua akun bot' }), h('div', { class: 'panel' }, botRows)));
+}
+/* ---------- pengaturan ---------- */
+function renderSettings(c) {
+  const o = h('input', { type: 'password', autocomplete: 'current-password' });
+  const n = h('input', { type: 'password', autocomplete: 'new-password' });
+  const err = h('div', { class: 'err', role: 'alert' });
+  const form = h('form', {
+    class: 'form box',
+    onsubmit: async e => {
+      e.preventDefault();
+      err.textContent = '';
+      try {
+        await api('POST', '/api/me/password', { oldPassword: o.value, newPassword: n.value });
+        o.value = ''; n.value = '';
+        toast('Password diganti');
+      } catch (ex) { err.textContent = ex.message; }
+    },
+  }, h('h2', { text: 'Ganti password panel' }),
+    field('Password sekarang', o),
+    field('Password baru', n, 'Minimal 6 karakter.'),
+    err,
+    h('button', { class: 'btn primary', type: 'submit', text: 'Ganti password' }));
+  c.replaceChildren(form);
+}
+/* ---------- popup inventory dan map 2D ---------- */
+let toolBotId = null, invTimer = null, mapTimer = null, lastInventory = null, mapZoom = 1, mapTarget = null, selectedSlot = null;
+const invModal = document.createElement('div');
+invModal.className = 'toolmodal'; invModal.id = 'invModal';
+invModal.innerHTML = `<section class="toolpanel" role="dialog" aria-modal="true" aria-label="Inventory Minecraft"><header class="toolhead"><h2 id="invTitle">🎒 Inventory</h2><button class="btn small" id="invCloseWindow" type="button" hidden>🚪 Tutup menu</button><button class="btn small" id="invClose" type="button">Tutup ✕</button></header><div class="toolbody"><div id="invContainer"></div><div class="invsep"></div><div class="invactions" id="invActions"><button class="btn small" id="invLeft" disabled>🖱️ Left Click</button><button class="btn small" id="invRight" disabled>🖱️ Right Click / Use</button><button class="btn small" id="invSplit" disabled>½ Split Stack</button><button class="btn small" id="invDropOne" disabled>⬇️ Drop 1</button><button class="btn small danger" id="invDropStack" disabled>🗑️ Drop Stack</button></div><div class="iteminfo" id="itemInfo">Pilih slot untuk melihat informasi item seperti tooltip Minecraft Java.</div><div class="invsep"></div><div class="invsection"><div class="invlabel">🎒 INVENTORY PEMAIN</div><div class="invgrid" id="invPlayer"></div></div><div class="invstatus" id="invStatus">Memuat inventory…</div></div></section>`;
+document.body.append(invModal);
+const mapModal = document.createElement('div');
+mapModal.className = 'toolmodal'; mapModal.id = 'mapModal';
+mapModal.innerHTML = `<section class="toolpanel" role="dialog" aria-modal="true" aria-label="Map Minecraft"><header class="toolhead"><h2>🗺️ World Map 2D</h2><button class="btn small" id="mapClose" type="button">Tutup ✕</button></header><div class="toolbody"><div class="mapwrap"><canvas id="zmap" width="625" height="625"></canvas></div><div class="mapcoords" id="mapCoords">Memuat peta…</div><div class="maptools"><button class="btn small" id="mapMinus">−</button><button class="btn small" id="mapPlus">+</button><button class="btn small" id="mapCenter">📍 Center Bot</button><button class="btn small" id="open3D">🧊 3D View</button><button class="btn small map-go" id="mapGo" disabled>🚶 Pergi ke marker</button><button class="btn small danger" id="mapStop">■ Stop GPS</button></div><p class="hint">Klik peta untuk memasang marker kuning, lalu tekan “Pergi ke marker”. Marker merah = bot. Area gelap = chunk belum diketahui.</p></div></section>`;
+document.body.append(mapModal);
+const view3DModal=document.createElement('div'); view3DModal.className='toolmodal'; view3DModal.id='view3DModal';
+view3DModal.innerHTML=`<section class="toolpanel" role="dialog" aria-modal="true" aria-label="3D View Minecraft"><header class="toolhead"><h2>🧊 3D View · Low Render</h2><button class="btn small" id="view3DClose">Tutup ✕</button></header><div class="toolbody"><canvas id="z3dcanvas" width="720" height="440"></canvas><div class="mapcoords" id="view3DInfo">Memuat area sekitar bot…</div><div class="stickrow"><div class="stickbox">Analog gerak<div class="analog" id="moveStick"></div></div><div class="stickbox">Analog kamera<div class="analog" id="cameraStick"></div></div></div><p class="hint">Render ringan: hanya permukaan blok sekitar bot (maks. 19×19), tanpa entity atau animasi berat. Analog kiri untuk gerak, analog kanan untuk memutar kamera.</p></div></section>`;
+document.body.append(view3DModal);
+function itemGlyph(name='') {
+  if (/sword|axe|pickaxe|shovel|hoe/.test(name)) return '⚒️';
+  if (/apple|bread|carrot|potato|beef|pork|chicken|fish|cookie/.test(name)) return '🍎';
+  if (/chest|barrel|shulker/.test(name)) return '📦';
+  if (/log|planks|wood|stick/.test(name)) return '🪵';
+  if (/stone|cobble|deepslate/.test(name)) return '🪨';
+  if (/iron|gold|diamond|emerald|coal|copper/.test(name)) return '💎';
+  if (/helmet|chestplate|leggings|boots|shield/.test(name)) return '🛡️';
+  if (/torch/.test(name)) return '🔥';
+  if (/bow|arrow/.test(name)) return '🏹';
+  if (/bucket/.test(name)) return '🪣';
+  return '🧱';
+}
+function drawSlots(root, slots, offset=0, enabled=true) {
+  root.replaceChildren(...slots.map((it,i) => {
+    const slotIndex = i + offset;
+    const btn = document.createElement('button'); btn.type='button'; btn.className='invslot';
+    btn.disabled = !enabled;
+    btn.draggable = !!enabled && !!it;
+    btn.dataset.slot = String(slotIndex);
+    if (selectedSlot === slotIndex) btn.classList.add('selected');
+    if (it) {
+      btn.setAttribute('aria-label', `${it.displayName || it.name} ×${it.count} (slot ${slotIndex})`);
+      btn.innerHTML = `<span class="slotnum">${slotIndex}</span><span class="itememoji">${itemGlyph(it.name)}</span><span class="itemname"></span><span class="count"></span>`;
+      const ico = itemIcon(it.name);
+      btn.insertBefore(ico, btn.querySelector('.itememoji'));
+      ico.addEventListener('icon-fail', () => btn.classList.add('noicon'));
+      if (iconCache.get(it.name) === null) btn.classList.add('noicon');
+      if (it.maxDurability && it.durabilityLeft != null && it.durabilityLeft < it.maxDurability) {
+        const pr = Math.max(0, Math.min(1, it.durabilityLeft / it.maxDurability));
+        const bar = document.createElement('span'); bar.className = 'dbar'; bar.innerHTML = '<i></i>';
+        bar.firstChild.style.cssText = `width:${Math.round(pr * 100)}%;background:hsl(${Math.round(pr * 120)} 100% 45%)`;
+        btn.append(bar);
+      }
+      btn.querySelector('.itemname').textContent = (it.displayName || it.name).replace(/_/g,' ');
+      btn.querySelector('.count').textContent = it.count > 1 ? it.count : '';
+    } else { btn.setAttribute('aria-label', `Slot ${slotIndex} kosong`); btn.innerHTML='<span class="slotnum">'+slotIndex+'</span><span class="itememoji"></span>'; }
+    if (enabled) {
+      // Java-like tooltip: desktop hover shows item details; touch uses tap selection.
+      btn.addEventListener('mouseenter', () => { selectedSlot=slotIndex; updateItemInfo(); document.querySelectorAll('.invslot.selected').forEach(el=>el.classList.remove('selected')); btn.classList.add('selected'); });
+      btn.addEventListener('click', e => {
+        if (btn.dataset.dragged === '1') { btn.dataset.dragged='0'; return; }
+        if (e.shiftKey) { performSlotAction(slotIndex, 0, 1); return; }
+        // Tap slot pertama untuk memilih; tap slot kedua untuk memindahkan stack.
+        if (selectedSlot != null && selectedSlot !== slotIndex && selectedItem()) {
+          const from=selectedSlot; selectedSlot=slotIndex;
+          document.querySelectorAll('.invslot.selected').forEach(el=>el.classList.remove('selected'));
+          btn.classList.add('selected'); updateItemInfo();
+          transferInventorySlot(from, slotIndex); return;
+        }
+        selectedSlot = slotIndex;
+        updateItemInfo();
+        document.querySelectorAll('.invslot.selected').forEach(el=>el.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+      btn.addEventListener('contextmenu', async e => { e.preventDefault(); selectedSlot=slotIndex; updateItemInfo(); document.querySelectorAll('.invslot.selected').forEach(el=>el.classList.remove('selected')); btn.classList.add('selected'); if (!it) return; if (lastInventory?.window) await performSlotAction(slotIndex,1,0); else await performUseItem(slotIndex); });
+      // Long-press di layar sentuh = klik kanan/use item.
+      let holdTimer=null, holdUsed=false;
+      btn.addEventListener('pointerdown', e => {
+        holdUsed=false;
+        if (e.pointerType === 'touch' && it) holdTimer=setTimeout(async()=>{
+          holdUsed=true; selectedSlot=slotIndex; updateItemInfo();
+          document.querySelectorAll('.invslot.selected').forEach(el=>el.classList.remove('selected'));
+          btn.classList.add('selected'); if (lastInventory?.window) await performSlotAction(slotIndex,1,0); else await performUseItem(slotIndex);
+        }, 600);
+      });
+      for (const ev of ['pointerup','pointercancel','pointerleave']) btn.addEventListener(ev,()=>clearTimeout(holdTimer));
+      btn.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', String(slotIndex)); e.dataTransfer.effectAllowed='move'; btn.classList.add('dragging'); });
+      btn.addEventListener('dragend', () => btn.classList.remove('dragging'));
+      btn.addEventListener('dragover', e => { e.preventDefault(); btn.classList.add('dropover'); });
+      btn.addEventListener('dragleave', () => btn.classList.remove('dropover'));
+      btn.addEventListener('drop', async e => {
+        e.preventDefault(); btn.classList.remove('dropover');
+        const from=Number(e.dataTransfer.getData('text/plain'));
+        if (!Number.isInteger(from) || from===slotIndex) return;
+        try { await api('POST', `/api/bots/${toolBotId}/inventory-transfer`, {from,to:slotIndex}); await refreshInventory(); }
+        catch(err) { invStatus.textContent=err.message; }
+      });
+    }
+    return btn;
+  }));
+}
+const invContainer = invModal.querySelector('#invContainer');
+const invPlayer = invModal.querySelector('#invPlayer');
+const invStatus = invModal.querySelector('#invStatus');
+function selectedItem() {
+  if (selectedSlot == null || !lastInventory) return null;
+  if (lastInventory.window) return lastInventory.window.slots?.[selectedSlot] || null;
+  return lastInventory.inventory?.[selectedSlot] || null;
+}
+function updateItemInfo() {
+  const info=invModal.querySelector('#itemInfo');
+  const item=selectedItem();
+  const controls=['#invLeft','#invRight','#invSplit','#invDropOne','#invDropStack'];
+  controls.forEach(sel=>invModal.querySelector(sel).disabled=!item);
+  if (!item) {
+    info.innerHTML=selectedSlot==null?'Pilih item untuk melihat nama dan lore seperti tooltip Minecraft Java.':`<div class="infotitle">Slot ${selectedSlot}</div><div class="muted">Kosong</div>`;
+    return;
+  }
+  const lines=[itemTipHTML(item)];
+  lines.push(`<details class="itemadvanced"><summary>Informasi teknis</summary><div><span class="muted">ID:</span> ${escapeHtml(item.name || '-')}</div><div><span class="muted">Type:</span> ${escapeHtml(item.type ?? '-')} · <span class="muted">Metadata:</span> ${escapeHtml(item.metadata ?? 0)}</div><div><span class="muted">Slot:</span> ${selectedSlot} · <span class="muted">Stack:</span> ${escapeHtml(item.count)} / ${escapeHtml(item.stackSize ?? '-')}</div>${item.durability!=null?`<div><span class="muted">Durability:</span> ${escapeHtml(item.durability)}</div>`:''}</details>`);
+  info.innerHTML=lines.join('');
+}
+async function transferInventorySlot(from,to){
+  try{ invStatus.textContent=`Memindahkan slot ${from} → ${to}…`; await api('POST',`/api/bots/${toolBotId}/inventory-transfer`,{from,to}); await new Promise(r=>setTimeout(r,220)); await refreshInventory(); invStatus.textContent='Item dipindahkan.'; }
+  catch(err){ invStatus.textContent=err.message; }
+}
+async function performUseItem(slot) {
+  try {
+    invStatus.textContent='Menggunakan item (right-click)…';
+    const result=await api('POST', `/api/bots/${toolBotId}/inventory-use`, {slot});
+    invStatus.textContent=result.windowOpened?`Menu terbuka: ${result.window?.title || 'Container'}`:(result.message || 'Aksi terkirim; menunggu respons server…');
+    await new Promise(r=>setTimeout(r,350));
+    await refreshInventory();
+  } catch(err) { invStatus.textContent=err.message; }
+}
+function escapeHtml(value) { return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ===== Ikon item (gambar dari internet), tooltip Java, hero 3D ringan, animasi scroll ===== */
+const ICON_SRC = [
+  n => `https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/1.20.2/items/${n}.png`,
+  n => `https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/1.20.2/blocks/${n}.png`,
+  n => `https://minecraft-api.vercel.app/images/items/${n}.png`,
+  n => `https://minecraft-api.vercel.app/images/blocks/${n}.png`,
+  n => `https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/1.19/items/${n}.png`,
+  n => `https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/1.19/blocks/${n}.png`,
+];
+const iconCache = new Map();   // nama item -> url yang berhasil, atau null kalau semua sumber gagal
+function itemIcon(name) {
+  const img = new Image();
+  img.className = 'ico'; img.alt = ''; img.decoding = 'async';
+  name = String(name || '').replace(/[^a-z0-9_]/gi, '');
+  const known = iconCache.get(name);
+  if (known === null) { img.hidden = true; return img; }
+  let i = 0;
+  const next = () => {
+    if (i >= ICON_SRC.length) { iconCache.set(name, null); img.hidden = true; img.dispatchEvent(new Event('icon-fail')); return; }
+    img.src = ICON_SRC[i++](name);
+  };
+  img.onload = () => iconCache.set(name, img.src);
+  img.onerror = next;
+  if (known) img.src = known; else next();
+  return img;
+}
+
+/* ---------- data tooltip: atribut bawaan Minecraft Java ---------- */
+const ATK = {
+  sword:   { wooden: [4, 1.6], stone: [5, 1.6], iron: [6, 1.6], golden: [4, 1.6], diamond: [7, 1.6], netherite: [8, 1.6] },
+  axe:     { wooden: [7, 0.8], stone: [9, 0.8], iron: [9, 0.9], golden: [7, 1], diamond: [9, 1], netherite: [10, 1] },
+  pickaxe: { wooden: [2, 1.2], stone: [3, 1.2], iron: [4, 1.2], golden: [2, 1.2], diamond: [5, 1.2], netherite: [6, 1.2] },
+  shovel:  { wooden: [2.5, 1], stone: [3.5, 1], iron: [4.5, 1], golden: [2.5, 1], diamond: [5.5, 1], netherite: [6.5, 1] },
+  hoe:     { wooden: [1, 1], stone: [1, 2], iron: [1, 3], golden: [1, 1], diamond: [1, 4], netherite: [1, 4] },
+};
+const ARM = {   // [helmet, chestplate, leggings, boots], toughness, knockback resistance
+  leather: [[1, 3, 2, 1], 0, 0], chainmail: [[2, 5, 4, 1], 0, 0], iron: [[2, 6, 5, 2], 0, 0],
+  golden: [[2, 5, 3, 1], 0, 0], diamond: [[3, 8, 6, 3], 2, 0], netherite: [[3, 8, 6, 3], 3, 1],
+};
+const ARM_SLOT = { helmet: ['Head', 0], chestplate: ['Body', 1], leggings: ['Legs', 2], boots: ['Feet', 3] };
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const SINGLE_ENCH = /^(mending|silk_touch|infinity|flame|channeling|aqua_affinity|multishot|binding_curse|vanishing_curse)$/;
+const EPIC = /^(enchanted_golden_apple|dragon_egg|command_block|structure_block|jigsaw|barrier)$/;
+const RARE = /^(beacon|conduit|heart_of_the_sea|end_crystal|golden_apple|music_disc_.*)$/;
+const UNCOMMON = /^(elytra|nether_star|totem_of_undying|trident|experience_bottle|dragon_head|enchanted_book|name_tag|ender_eye|netherite_.*)$/;
+const prettyName = n => String(n || '').replace(/^minecraft:/, '').split('_')
+  .map((w, i) => (i > 0 && /^(of|the|and)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
+const fmtNum = v => (Math.round(v * 100) / 100).toString();
+
+function itemTipHTML(it) {
+  const E = escapeHtml, L = [];
+  const ench = Array.isArray(it.enchants) ? it.enchants : [];
+  const stored = Array.isArray(it.stored) ? it.stored : [];
+  let color = ench.length || stored.length ? '#55ffff' : '#ffffff';
+  if (EPIC.test(it.name)) color = '#ff55ff';
+  else if (RARE.test(it.name)) color = ench.length ? '#ff55ff' : '#55ffff';
+  else if (UNCOMMON.test(it.name)) color = ench.length ? '#55ffff' : '#ffff55';
+  const title = it.customName ? `<i>${E(it.customName)}</i>` : E(it.displayName || prettyName(it.name));
+  L.push(`<div class="t" style="color:${color}">${title}</div>`);
+  const enchLine = (e, base) => {
+    const nm = String(e.name || '').replace(/^minecraft:/, '');
+    const lv = SINGLE_ENCH.test(nm) && e.level <= 1 ? '' : ' ' + (ROMAN[e.level] || e.level);
+    return `<div class="${/curse/.test(nm) ? 'ec' : base}">${E(prettyName(nm))}${lv}</div>`;
+  };
+  for (const e of ench) L.push(enchLine(e, 'e'));
+  for (const e of stored) L.push(enchLine(e, 'e'));
+  if (Array.isArray(it.lore)) for (const line of it.lore) L.push(`<div class="l">${E(line)}</div>`);
+  // atribut alat / armor (nilai bawaan vanilla)
+  const tool = String(it.name).match(/^(wooden|stone|iron|golden|diamond|netherite)_(sword|axe|pickaxe|shovel|hoe)$/);
+  if (tool) {
+    const [dmg, spd] = ATK[tool[2]][tool[1]];
+    L.push(`<div class="gp">When in Main Hand:</div><div class="pl"> ${fmtNum(dmg)} Attack Damage</div><div class="pl"> ${fmtNum(spd)} Attack Speed</div>`);
+  }
+  const arm = String(it.name).match(/^(leather|chainmail|iron|golden|diamond|netherite)_(helmet|chestplate|leggings|boots)$/);
+  if (arm) {
+    const [pts, tough, kb] = ARM[arm[1]], [slot, idx] = ARM_SLOT[arm[2]];
+    L.push(`<div class="gp">When on ${slot}:</div><div class="at">+${pts[idx]} Armor</div>${tough ? `<div class="at">+${tough} Armor Toughness</div>` : ''}${kb ? `<div class="at">+${kb} Knockback Resistance</div>` : ''}`);
+  } else if (it.name === 'turtle_helmet') L.push('<div class="gp">When on Head:</div><div class="at">+2 Armor</div>');
+  if (it.food) L.push(`<div class="n">Restores ${it.food.points} hunger (${fmtNum(it.food.points / 2)} drumsticks) · saturation ${it.food.saturation}</div>`);
+  // durability akurat: sisa / maksimum + bar warna
+  if (it.unbreakable) L.push('<div class="u">Unbreakable</div>');
+  if (it.maxDurability) {
+    const left = it.durabilityLeft != null ? it.durabilityLeft : Math.max(0, it.maxDurability - (it.durabilityUsed || 0));
+    const p = Math.max(0, Math.min(1, left / it.maxDurability));
+    L.push(`<div class="dur"><i style="width:${(p * 100).toFixed(1)}%;background:hsl(${Math.round(p * 120)} 100% 45%)"></i></div><div class="d">Durability: ${left} / ${it.maxDurability} (${Math.round(p * 100)}%)</div>`);
+  }
+  if (it.repairCost > 0) L.push(`<div class="n">Repair cost: ${it.repairCost}</div>`);
+  L.push(`<div class="n">Jumlah: ${it.count}${it.stackSize && it.stackSize > 1 ? ` / ${it.stackSize}` : ''}</div>`);
+  L.push(`<div class="id">minecraft:${E(it.name)}${it.slot != null ? ` · slot ${it.slot}` : ''}</div>`);
+  return L.join('');
+}
+
+/* ---------- tooltip: langsung muncul saat hover (mouse) atau saat jari menyentuh slot ---------- */
+(() => {
+  const tip = document.createElement('div');
+  tip.className = 'mctip'; document.body.appendChild(tip);
+  let tipSlot = null, hideT = null, mouse = true, lastXY = [0, 0];
+  const slotOf = el => (el && el.closest ? el.closest('.invslot') : null);
+  const itemAt = idx => {
+    if (!lastInventory) return null;
+    return (lastInventory.window ? lastInventory.window.slots?.[idx] : lastInventory.inventory?.[idx]) || null;
+  };
+  const hide = () => { tipSlot = null; tip.style.display = 'none'; clearTimeout(hideT); };
+  function place(x, y, anchor) {
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let px, py;
+    if (anchor) {
+      const r = anchor.getBoundingClientRect();
+      px = r.left + r.width / 2 - tw / 2; py = r.top - th - 8;
+      if (py < 6) py = r.bottom + 8;
+    } else { px = x + 16; py = y - th - 6; if (py < 6) py = y + 18; if (px + tw > innerWidth - 6) px = x - tw - 12; }
+    tip.style.left = Math.max(6, Math.min(px, innerWidth - tw - 6)) + 'px';
+    tip.style.top = Math.max(6, Math.min(py, innerHeight - th - 6)) + 'px';
+  }
+  function render(anchor) {
+    const it = tipSlot == null ? null : itemAt(tipSlot);
+    if (!it) return hide();
+    tip.innerHTML = itemTipHTML(it);
+    tip.style.display = 'block';
+    place(lastXY[0], lastXY[1], anchor);
+  }
+  invModal.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    mouse = true; lastXY = [e.clientX, e.clientY];
+    const b = slotOf(e.target);
+    if (!b) return hide();
+    tipSlot = Number(b.dataset.slot); render(null);
+  });
+  invModal.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || tipSlot == null) return;
+    lastXY = [e.clientX, e.clientY]; place(e.clientX, e.clientY, null);
+  }, { passive: true });
+  invModal.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  // Layar sentuh: muncul begitu jari menyentuh slot (tanpa perlu klik), bertahan sebentar setelah dilepas.
+  invModal.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') return;
+    mouse = false;
+    const b = slotOf(e.target);
+    if (!b) return hide();
+    clearTimeout(hideT);
+    tipSlot = Number(b.dataset.slot); render(b);
+  }, true);
+  const lingerHide = e => { if (e.pointerType !== 'mouse') { clearTimeout(hideT); hideT = setTimeout(hide, 3500); } };
+  invModal.addEventListener('pointerup', lingerHide);
+  invModal.addEventListener('pointercancel', lingerHide);
+  document.addEventListener('pointerdown', e => { if (!slotOf(e.target)) hide(); }, true);
+  // isi tooltip diperbarui langsung (mis. durability berkurang saat bot memakai alat)
+  setInterval(() => {
+    if (tipSlot == null) return;
+    if (!invModal.classList.contains('open')) return hide();
+    const it = itemAt(tipSlot);
+    if (!it) return hide();
+    tip.innerHTML = itemTipHTML(it);
+  }, 800);
+})();
+
+/* ---------- hero 3D ringan (CSS transform saja) ---------- */
+function cubeEl(mini) {
+  const f = c => h('i', { class: c });
+  return h('div', { class: 'cube-scene' },
+    h('div', { class: 'cube-tilt' },
+      h('div', { class: 'cube' + (mini ? ' mini' : '') }, f('side ft'), f('side bk'), f('side rt'), f('side lf'), f('tp'), f('bt'))));
+}
+function heroEl() {
+  const scene = cubeEl(false);
+  scene.append(h('div', { class: 'cube-shadow' }),
+    h('div', { class: 'floaties' }, ['diamond_pickaxe', 'golden_apple', 'iron_sword'].map(n => { const i = itemIcon(n); i.className = 'fl'; return i; })));
+  return h('section', { class: 'hero' }, scene,
+    h('h2', { text: 'Bot Minecraft yang kerja sendiri' }),
+    h('p', { text: 'Tebang, tambang, craft, dan jaga diri. Kamu cukup memantau dari panel.' }));
+}
+(() => {
+  // kubus sedikit mengikuti arah pointer / jari
+  let raf = 0, rx = 0, ry = 0;
+  addEventListener('pointermove', e => {
+    rx = (e.clientX / innerWidth - 0.5) * 36; ry = (e.clientY / innerHeight - 0.5) * -26;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      document.querySelectorAll('.cube-tilt').forEach(el => { el.style.setProperty('--rx', rx.toFixed(1)); el.style.setProperty('--ry', ry.toFixed(1)); });
+    });
+  }, { passive: true });
+  // hemat baterai: animasi berhenti saat tab disembunyikan / kubus keluar layar
+  document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
+  if ('IntersectionObserver' in window) {
+    const vis = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
+    const watch = n => { if (n.nodeType === 1) (n.matches && n.matches('.cube-scene') ? [n] : []).concat([...n.querySelectorAll('.cube-scene')]).forEach(el => vis.observe(el)); };
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(watch))).observe(document.body, { childList: true, subtree: true });
+    watch(document.body);
+  }
+  // animasi muncul saat scroll: hanya untuk tampilan yang baru dibuka (bukan saat polling), ringan
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    const SEL = '.panel,.sect,.box,.formbox,.hero,.ai-box,.cc,.cards>.row';
+    const tag = n => {
+      if (n.nodeType !== 1 || Date.now() > (window.__rv || 0)) return;
+      (n.matches && n.matches(SEL) ? [n] : []).concat([...n.querySelectorAll(SEL)]).forEach(el => {
+        if (el.dataset.rv) return;
+        el.dataset.rv = '1'; el.classList.add('reveal'); io.observe(el);
+      });
+    };
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(tag))).observe(document.body, { childList: true, subtree: true });
+  }
+})();
+async function performSlotAction(slot, button, mode) {
+  try {
+    await api('POST', `/api/bots/${toolBotId}/inventory-click`, {slot,button,mode});
+    await new Promise(r=>setTimeout(r,120));
+    await refreshInventory();
+  } catch(err) { invStatus.textContent=err.message; }
+}
+invModal.querySelector('#invLeft').onclick=()=>selectedSlot!=null&&performSlotAction(selectedSlot,0,0);
+invModal.querySelector('#invRight').onclick=()=>selectedSlot!=null&&performUseItem(selectedSlot);
+invModal.querySelector('#invSplit').onclick=()=>selectedSlot!=null&&performSlotAction(selectedSlot,1,0);
+invModal.querySelector('#invDropOne').onclick=()=>selectedSlot!=null&&performSlotAction(selectedSlot,0,4);
+invModal.querySelector('#invDropStack').onclick=()=>selectedSlot!=null&&performSlotAction(selectedSlot,1,4);
+async function refreshInventory() {
+  if (!toolBotId || !invModal.classList.contains('open')) return;
+  try {
+    const d = await api('GET', `/api/bots/${toolBotId}/inventory`); lastInventory=d;
+    const win=d.window;
+    invContainer.replaceChildren(); invPlayer.replaceChildren();
+    const closeWindowBtn=invModal.querySelector('#invCloseWindow');
+    closeWindowBtn.hidden=!win;
+    if (win) {
+      invModal.querySelector('#invTitle').textContent = `📦 ${win.title || 'Container'}`;
+      const count = Number(win.containerSlots || 0);
+      const section=document.createElement('div'); section.className='invsection';
+      const label=document.createElement('div'); label.className='invlabel'; label.textContent=`📦 ${win.title || 'CONTAINER'}`;
+      const grid=document.createElement('div'); grid.className='invgrid';
+      drawSlots(grid, win.slots.slice(0,count), 0, true);
+      section.append(label,grid); invContainer.append(section);
+      const playerSection=document.createElement('div'); playerSection.className='invsection';
+      const plabel=document.createElement('div'); plabel.className='invlabel'; plabel.textContent='🎒 INVENTORY PEMAIN';
+      const pgrid=document.createElement('div'); pgrid.className='invgrid';
+      drawSlots(pgrid, win.slots.slice(count), count, true);
+      playerSection.append(plabel,pgrid); invContainer.append(playerSection);
+      invStatus.textContent='Container terbuka · pilih item lalu pilih slot tujuan untuk memindahkan. Klik kanan = ambil/setengah stack. Tooltip mengikuti slot terpilih.';
+    } else {
+      invModal.querySelector('#invTitle').textContent='🎒 Inventory';
+      const inv=d.inventory || [];
+      const armor=document.createElement('div'); armor.className='invsection';
+      const armorLabel=document.createElement('div'); armorLabel.className='invlabel'; armorLabel.textContent='🛡️ ARMOR';
+      const armorGrid=document.createElement('div'); armorGrid.className='invgrid'; drawSlots(armorGrid,inv.slice(5,9),5,true);
+      armor.append(armorLabel,armorGrid); invContainer.append(armor);
+      const off=document.createElement('div'); off.className='invsection';
+      const offLabel=document.createElement('div'); offLabel.className='invlabel'; offLabel.textContent='🖐️ OFFHAND';
+      const offGrid=document.createElement('div'); offGrid.className='invgrid'; drawSlots(offGrid,inv.slice(45,46),45,true);
+      off.append(offLabel,offGrid); invContainer.append(off);
+      const main=document.createElement('div'); main.className='invsection';
+      const mainLabel=document.createElement('div'); mainLabel.className='invlabel'; mainLabel.textContent='MAIN INVENTORY';
+      const mainGrid=document.createElement('div'); mainGrid.className='invgrid'; drawSlots(mainGrid,inv.slice(9,36),9,true);
+      main.append(mainLabel,mainGrid); invContainer.append(main);
+      const hot=document.createElement('div'); hot.className='invsection';
+      const label=document.createElement('div'); label.className='invlabel'; label.textContent='HOTBAR';
+      const hotgrid=document.createElement('div'); hotgrid.className='invgrid'; drawSlots(hotgrid,inv.slice(36,45),36,true);
+      hot.append(label,hotgrid); invContainer.append(hot);
+      invStatus.textContent='Pilih item lalu pilih slot tujuan untuk memindahkan. Klik kanan untuk aksi klik kanan Minecraft. Info item tampil seperti tooltip Java.';
+    }
+    updateItemInfo();
+  } catch(e) { invStatus.textContent=e.message; }
+}
+function openInventory(id) {
+  toolBotId=id; selectedSlot=null; closeToolTimers(); invModal.classList.add('open'); refreshInventory(); invTimer=setInterval(refreshInventory,900);
+}
+function closeToolTimers(){ clearInterval(invTimer); clearInterval(mapTimer); invTimer=null; mapTimer=null; }
+invModal.querySelector('#invCloseWindow').onclick=async()=>{try{await api('POST',`/api/bots/${toolBotId}/inventory-close`,{});await new Promise(r=>setTimeout(r,180));await refreshInventory();invStatus.textContent='Menu/container ditutup.';}catch(e){invStatus.textContent=e.message;}};
+invModal.querySelector('#invClose').onclick=()=>{invModal.classList.remove('open');clearInterval(invTimer);invTimer=null;};
+invModal.addEventListener('click',e=>{if(e.target===invModal){invModal.classList.remove('open');clearInterval(invTimer);invTimer=null;}});
+async function openMap(id) { toolBotId=id; mapTarget=null; mapModal.querySelector('#mapGo').disabled=true; mapModal.classList.add('open'); mapZoom=1; await refreshMap(); clearInterval(mapTimer); mapTimer=setInterval(refreshMap,3000); }
+mapModal.querySelector('#mapClose').onclick=()=>{mapModal.classList.remove('open');if(!view3DModal.classList.contains('open')){clearInterval(mapTimer);mapTimer=null;}};
+mapModal.addEventListener('click',e=>{if(e.target===mapModal){mapModal.classList.remove('open');if(!view3DModal.classList.contains('open')){clearInterval(mapTimer);mapTimer=null;}}});
+mapModal.querySelector('#mapPlus').onclick=()=>{mapZoom=Math.min(2.5,mapZoom*1.25);refreshMap();};
+mapModal.querySelector('#mapMinus').onclick=()=>{mapZoom=Math.max(.6,mapZoom/1.25);refreshMap();};
+mapModal.querySelector('#mapCenter').onclick=()=>{mapTarget=null;mapModal.querySelector('#mapGo').disabled=true;refreshMap();};
+mapModal.querySelector('#mapStop').onclick=async()=>{try{await api('POST',`/api/bots/${toolBotId}/goto-stop`,{});toast('GPS dihentikan');}catch(e){toast(e.message,true);}};
+let mapState=null;
+async function refreshMap(){
+  if(!toolBotId||(!mapModal.classList.contains('open')&&!view3DModal.classList.contains('open')))return;
+  try{
+    mapState=await api('GET',`/api/bots/${toolBotId}/map`);
+    const canvas=mapModal.querySelector('#zmap'),ctx=canvas.getContext('2d'), data=mapState;
+    const n=data.rows.length, cell=canvas.width/n*mapZoom, offset=(canvas.width-n*cell)/2; ctx.clearRect(0,0,canvas.width,canvas.height);
+    const colors={unknown:'#10182a',grass:'#477b3d',water:'#286aa0',lava:'#d45b20',leaves:'#285c35',wood:'#765332',sand:'#b7a16a',stone:'#666d79',snow:'#d8e5ec',other:'#77708a'};
+    data.rows.forEach((row,rz)=>row.forEach((tile,rx)=>{ctx.fillStyle=colors[tile.kind]||colors.unknown;ctx.fillRect(offset+rx*cell,offset+rz*cell,Math.ceil(cell)+.3,Math.ceil(cell)+.3);}));
+    // tanda arah utara dan garis grid ringan
+    ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;for(let i=0;i<=n;i+=4){ctx.beginPath();ctx.moveTo(offset+i*cell,0);ctx.lineTo(offset+i*cell,canvas.height);ctx.stroke();ctx.beginPath();ctx.moveTo(0,offset+i*cell);ctx.lineTo(canvas.width,offset+i*cell);ctx.stroke();}
+    const px=offset+(data.position.x-data.center.x+data.radius+.5)*cell, pz=offset+(data.position.z-data.center.z+data.radius+.5)*cell;
+    ctx.fillStyle='#ff3030';ctx.beginPath();ctx.arc(px,pz,Math.max(5,cell*.32),0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    if(mapTarget){const tx=offset+(mapTarget.x-data.center.x+data.radius+.5)*cell,tz=offset+(mapTarget.z-data.center.z+data.radius+.5)*cell;ctx.fillStyle='#ffd43b';ctx.beginPath();ctx.arc(tx,tz,Math.max(5,cell*.3),0,Math.PI*2);ctx.fill();ctx.strokeStyle='#211';ctx.stroke();}
+    mapModal.querySelector('#mapCoords').textContent=`Bot X ${data.position.x.toFixed(1)} · Y ${data.position.y.toFixed(1)} · Z ${data.position.z.toFixed(1)}${mapTarget?`  |  Tujuan X ${mapTarget.x}, Z ${mapTarget.z}`:''}`;
+    if(view3DModal.classList.contains('open'))draw3DView();
+  }catch(e){mapModal.querySelector('#mapCoords').textContent=e.message;}
+}
+mapModal.querySelector('#zmap').addEventListener('click', e=>{
+  if(!mapState)return;const canvas=e.currentTarget,rect=canvas.getBoundingClientRect();
+  const xpix=(e.clientX-rect.left)/rect.width*canvas.width,ypix=(e.clientY-rect.top)/rect.height*canvas.height;
+  const n=mapState.rows.length,cell=canvas.width/n*mapZoom,offset=(canvas.width-n*cell)/2;
+  const bx=Math.floor((xpix-offset)/cell),bz=Math.floor((ypix-offset)/cell);
+  if(bx<0||bz<0||bx>=n||bz>=n)return;
+  const x=mapState.center.x+(bx-mapState.radius),z=mapState.center.z+(bz-mapState.radius);
+  mapTarget={x,z}; mapModal.querySelector('#mapGo').disabled=false; refreshMap();
+  toast(`Marker dipasang: X ${x}, Z ${z}. Tekan Pergi ke marker.`);
+});
+mapModal.querySelector('#mapGo').onclick=async()=>{
+  if(!mapTarget)return;
+  try{await api('POST',`/api/bots/${toolBotId}/goto`,mapTarget);toast(`Bot menuju X ${mapTarget.x}, Z ${mapTarget.z}`);}
+  catch(err){toast(err.message,true);}
+};
+
+// Lightweight isometric 3D surface renderer, built directly on canvas (no WebGL/Three.js).
+let view3DYaw=0, view3Draf=0, view3DMove=null, view3DCamera=null, view3DActiveDir=null;
+function draw3DView(){
+ const c=view3DModal.querySelector('#z3dcanvas'),ctx=c.getContext('2d'); if(!mapState||!view3DModal.classList.contains('open'))return;
+ const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);ctx.fillStyle='#0a1428';ctx.fillRect(0,0,W,H);
+ const rows=mapState.rows,n=rows.length,scale=10,tw=18,th=10,bh=9,cx=W/2,cy=H*.54;
+ const palette={unknown:'#1a2740',grass:'#477b3d',water:'#286aa0',lava:'#d45b20',leaves:'#285c35',wood:'#765332',sand:'#b7a16a',stone:'#666d79',snow:'#d8e5ec',other:'#77708a'};
+ const yaw=view3DYaw;
+ const project=(x,z,y)=>{const rx=x*Math.cos(yaw)-z*Math.sin(yaw),rz=x*Math.sin(yaw)+z*Math.cos(yaw);return [cx+(rx-rz)*tw/2,cy+(rx+rz)*th/2-y*bh];};
+ const tiles=[];for(let z=0;z<n;z++)for(let x=0;x<n;x++){const t=rows[z][x]||{};if(t.kind==='unknown')continue;tiles.push({x,z,t,depth:(x+z)});} tiles.sort((a,b)=>a.depth-b.depth);
+ for(const q of tiles){const xx=q.x-mapState.radius,zz=q.z-mapState.radius,y=Number.isFinite(q.t.y)?q.t.y-mapState.center.y:0;const [px,py]=project(xx,zz,y);const col=palette[q.t.kind]||palette.other;
+  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(px,py-th/2);ctx.lineTo(px+tw/2,py);ctx.lineTo(px,py+th/2);ctx.lineTo(px-tw/2,py);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.moveTo(px,py+th/2);ctx.lineTo(px+tw/2,py);ctx.lineTo(px+tw/2,py+bh);ctx.lineTo(px,py+th/2+bh);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.12)';ctx.beginPath();ctx.moveTo(px,py+th/2);ctx.lineTo(px-tw/2,py);ctx.lineTo(px-tw/2,py+bh);ctx.lineTo(px,py+th/2+bh);ctx.closePath();ctx.fill();
+ }
+ const bx=mapState.position.x-mapState.center.x,bz=mapState.position.z-mapState.center.z,[px,py]=project(bx,bz,mapState.position.y-mapState.center.y);
+ ctx.fillStyle='#ff3b48';ctx.beginPath();ctx.arc(px,py-9,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+ view3DModal.querySelector('#view3DInfo').textContent=`X ${mapState.position.x.toFixed(1)} · Y ${mapState.position.y.toFixed(1)} · Z ${mapState.position.z.toFixed(1)} · Kamera ${(view3DYaw*180/Math.PI|0)}°`;
+}
+async function open3DView(id=toolBotId){if(id)toolBotId=id;view3DModal.classList.add('open');try{await refreshMap();}catch{}draw3DView();clearInterval(mapTimer);mapTimer=setInterval(refreshMap,3000);}
+mapModal.querySelector('#open3D').onclick=()=>open3DView(toolBotId);
+view3DModal.querySelector('#view3DClose').onclick=()=>{view3DModal.classList.remove('open');stop3DMove();if(!mapModal.classList.contains('open')){clearInterval(mapTimer);mapTimer=null;}};
+view3DModal.addEventListener('click',e=>{if(e.target===view3DModal){view3DModal.classList.remove('open');stop3DMove();if(!mapModal.classList.contains('open')){clearInterval(mapTimer);mapTimer=null;}}});
+function stop3DMove(){if(view3DActiveDir){api('POST',`/api/bots/${toolBotId}/move`,{dir:view3DActiveDir,on:false}).catch(()=>{});view3DActiveDir=null;}}
+function setStick(el,kind){let active=false,lastDir=null,prevX=null;const center=()=>{const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,r:r.width*.38};};
+ const move=e=>{if(!active)return;const p=center(),dx=e.clientX-p.x,dy=e.clientY-p.y,dist=Math.hypot(dx,dy),nx=dx/Math.max(p.r,dist),ny=dy/Math.max(p.r,dist);el.style.setProperty('--sx',`${nx*28}px`);el.style.setProperty('--sy',`${ny*28}px`);el.classList.add('active');
+ if(kind==='camera'){if(prevX!==null)view3DYaw+=(e.clientX-prevX)*.012;prevX=e.clientX;draw3DView();return;}
+ let dir=null;if(dist>12){let a=Math.atan2(dy,dx);if(a>-Math.PI/4&&a<=Math.PI/4)dir='right';else if(a>Math.PI/4&&a<=3*Math.PI/4)dir='back';else if(a<=-Math.PI/4&&a>-3*Math.PI/4)dir='forward';else dir='left';}
+ if(dir!==lastDir){if(lastDir)api('POST',`/api/bots/${toolBotId}/move`,{dir:lastDir,on:false}).catch(()=>{});if(dir)api('POST',`/api/bots/${toolBotId}/move`,{dir,on:true}).catch(err=>toast(err.message,true));lastDir=dir;view3DActiveDir=dir;}
+ };
+ const end=()=>{if(!active)return;active=false;prevX=null;el.classList.remove('active');el.style.setProperty('--sx','0px');el.style.setProperty('--sy','0px');if(kind==='move'&&lastDir)api('POST',`/api/bots/${toolBotId}/move`,{dir:lastDir,on:false}).catch(()=>{});if(kind==='move')view3DActiveDir=null;lastDir=null;};
+ el.addEventListener('pointerdown',e=>{active=true;prevX=e.clientX;el.setPointerCapture(e.pointerId);move(e);});el.addEventListener('pointermove',move);['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,end));
+}
+view3DModal.querySelectorAll('.analog').forEach(el=>{el.style.setProperty('--sx','0px');el.style.setProperty('--sy','0px');el.style.setProperty('touch-action','none');el.style.setProperty('cursor','grab');el.style.backgroundImage='radial-gradient(circle at calc(50% + var(--sx)) calc(50% + var(--sy)), #8da9e0 0 20px, transparent 21px)';});
+setStick(view3DModal.querySelector('#moveStick'),'move');setStick(view3DModal.querySelector('#cameraStick'),'camera');
+
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){invModal.classList.remove('open');mapModal.classList.remove('open');view3DModal.classList.remove('open');stop3DMove();closeToolTimers();}});
+
+/* ---------- mulai ---------- */
+(async () => {
+  try { stats = await api('GET', '/api/stats'); } catch {}
+  try { me = await api('GET', '/api/me'); } catch { me = null; }
+  me ? showApp() : showAuth('login');
+})();
+})();
+</script>
+</body>
+</html>
